@@ -1,7 +1,6 @@
 "use client";
 import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
-import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import { Table, TableBody, TableCell, TableHeader, TableRow } from "@/components/ui/table";
 import Badge from "@/components/ui/badge/Badge";
 import { getApiUrl } from "@/utils/api";
@@ -252,35 +251,51 @@ export default function OrdersPage() {
   const livreesCount = filteredOrders.filter(o => o.statut === "LIVREE").length;
 
   return (
-    <div className="box-border flex h-[calc(100dvh-8rem)] w-full min-w-0 max-w-full min-h-0 flex-col overflow-hidden">
-      <PageBreadcrumb pageTitle="Commandes" />
-
-      {/* Stats Cards */}
-      <div className="shrink-0 grid grid-cols-3 gap-2 sm:gap-3 mb-3">
-        {[
-          { label: "Total Commandes", value: filteredOrders.length, isCurrency: false },
-          { label: "Montant Total TTC", value: Number(totalCommandesTTC).toLocaleString("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 }), isCurrency: true },
-          { label: "Commandes Livrées", value: livreesCount, isCurrency: false, cls: "text-emerald-600" },
-        ].map((s) => (
-          <div key={s.label} className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-2 sm:p-3 shadow-sm">
-            <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 mb-0.5 sm:mb-1 leading-tight line-clamp-1" title={s.label}>{s.label}</p>
-            <p className={`text-sm sm:text-base font-bold ${s.cls ?? "text-gray-800 dark:text-white"}`}>
-              {s.value} {s.isCurrency ? "TND" : ""}
-            </p>
+    <div className="box-border flex h-[calc(100dvh-6.25rem)] w-full min-w-0 max-w-full min-h-[540px] flex-col overflow-hidden">
+      {/* Barre supérieure compacte : titre + stats + action */}
+      <div className="shrink-0 mb-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex items-baseline gap-2">
+            <h1 className="text-base sm:text-lg font-bold text-gray-800 dark:text-white/90">
+              Commandes
+            </h1>
+            <span className="text-xs font-medium text-gray-500">
+              ({filteredOrders.length})
+            </span>
           </div>
-        ))}
-      </div>
-      
-      <div className="shrink-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-        <div>
-          <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">Gestion des commandes</h3>
-          <p className="text-sm text-gray-500">{filteredOrders.length} commande(s)</p>
+
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            {[
+              { label: "Total", value: filteredOrders.length, isCurrency: false },
+              {
+                label: "TTC",
+                value: Number(totalCommandesTTC).toLocaleString("fr-FR", {
+                  minimumFractionDigits: 3,
+                  maximumFractionDigits: 3,
+                }),
+                isCurrency: true,
+              },
+              { label: "Livrées", value: livreesCount, isCurrency: false, cls: "text-emerald-600" },
+            ].map((s) => (
+              <div
+                key={s.label}
+                className="flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-xs shadow-2xs dark:border-gray-700 dark:bg-gray-900"
+              >
+                <span className="text-gray-500 dark:text-gray-400">{s.label} :</span>
+                <span className={`font-bold ${s.cls ?? "text-gray-800 dark:text-white"}`}>
+                  {s.value}
+                  {s.isCurrency ? " TND" : ""}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
-        <Link 
-          href="/invoices/new" 
-          className="inline-flex items-center gap-2 rounded-lg bg-amber-700 hover:bg-amber-800 px-4 py-2.5 text-sm font-semibold text-white transition-colors self-start sm:self-auto shadow-sm"
+
+        <Link
+          href="/invoices/new"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 px-3 py-1.5 text-xs sm:text-sm font-semibold text-white transition-colors shadow-sm"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
           </svg>
           Nouveau BL / Facture
@@ -288,45 +303,45 @@ export default function OrdersPage() {
       </div>
 
       {error && (
-        <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+        <div className="shrink-0 mb-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-600">
           {error}
           <button onClick={fetchOrders} className="ml-3 underline font-medium">Réessayer</button>
         </div>
       )}
 
-      {/* Header & Controls */}
-      <div className="shrink-0 mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03]">
+      {/* Recherche & Filtres compacts */}
+      <div className="shrink-0 mb-2.5 flex flex-col gap-2 md:flex-row md:items-center md:justify-between rounded-xl border border-gray-200 bg-white px-3 py-2 dark:border-gray-800 dark:bg-white/[0.03]">
         <div className="flex flex-1 items-center gap-2">
           <input
             type="text"
             placeholder="Rechercher par ID, Nom, Email..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full max-w-sm rounded-xl border px-4 py-2.5 text-sm dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+            className="w-full max-w-sm rounded-lg border px-3 py-1.5 text-xs sm:text-sm dark:border-gray-700 dark:bg-gray-800 dark:text-white"
           />
         </div>
-        <div className="flex gap-2 flex-wrap">
+        <div className="flex gap-1.5 flex-wrap">
           <button
             onClick={() => setActiveStatus("ALL")}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${activeStatus === "ALL" ? "bg-brand-500 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}`}
+            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${activeStatus === "ALL" ? "bg-brand-500 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}`}
           >
             Toutes
           </button>
           <button
             onClick={() => setActiveStatus("EN_ATTENTE")}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${activeStatus === "EN_ATTENTE" ? "bg-orange-500 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}`}
+            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${activeStatus === "EN_ATTENTE" ? "bg-orange-500 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}`}
           >
             En attente
           </button>
           <button
             onClick={() => setActiveStatus("PAYEE")}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${activeStatus === "PAYEE" ? "bg-blue-500 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}`}
+            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${activeStatus === "PAYEE" ? "bg-blue-500 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}`}
           >
             En cours (Payée/Expédiée)
           </button>
           <button
             onClick={() => setActiveStatus("LIVREE")}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${activeStatus === "LIVREE" ? "bg-green-500 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}`}
+            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${activeStatus === "LIVREE" ? "bg-green-500 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}`}
           >
             Livrées
           </button>
@@ -334,25 +349,25 @@ export default function OrdersPage() {
       </div>
 
       {/* Table */}
-      <div className="min-h-0 w-full min-w-0 flex-1 basis-0 overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03]">
+      <div className="min-h-0 w-full min-w-0 flex-1 basis-0 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-white/[0.03]">
         <div className="h-full w-full min-w-0 overflow-auto overscroll-contain">
           <Table className="min-w-[1700px] table-fixed">
             <TableHeader className="sticky top-0 z-10 border-b border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-800/50">
               <TableRow>
-                <TableCell isHeader>N° Cmd</TableCell>
-                <TableCell isHeader>Date</TableCell>
-                <TableCell isHeader>Client</TableCell>
-                <TableCell isHeader>Total</TableCell>
-                <TableCell isHeader>Statut</TableCell>
-                <TableCell isHeader>Facture</TableCell>
-                <TableCell isHeader className="text-right">Action</TableCell>
+                <TableCell isHeader className="py-2.5">N° Cmd</TableCell>
+                <TableCell isHeader className="py-2.5">Date</TableCell>
+                <TableCell isHeader className="py-2.5">Client</TableCell>
+                <TableCell isHeader className="py-2.5">Total</TableCell>
+                <TableCell isHeader className="py-2.5">Statut</TableCell>
+                <TableCell isHeader className="py-2.5">Facture</TableCell>
+                <TableCell isHeader className="py-2.5 text-right">Action</TableCell>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading && orders.length === 0 ? (
-                <TableRow><TableCell colSpan={6} className="text-center py-8 text-gray-500">Chargement des commandes...</TableCell></TableRow>
+                <TableRow><TableCell colSpan={7} className="text-center py-8 text-gray-500">Chargement des commandes...</TableCell></TableRow>
               ) : filteredOrders.length === 0 ? (
-                <TableRow><TableCell colSpan={6} className="text-center py-8 text-gray-500">Aucune commande trouvée.</TableCell></TableRow>
+                <TableRow><TableCell colSpan={7} className="text-center py-8 text-gray-500">Aucune commande trouvée.</TableCell></TableRow>
               ) : (
                 filteredOrders.map((order) => (
                   <React.Fragment key={order.id}>
