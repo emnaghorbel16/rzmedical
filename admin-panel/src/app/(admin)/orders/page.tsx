@@ -56,10 +56,10 @@ export default function OrdersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Filters
+  // Filters & Modals
   const [activeStatus, setActiveStatus] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
-  const [expandedOrderId, setExpandedOrderId] = useState<number | null>(null);
+  const [detailsOrderId, setDetailsOrderId] = useState<number | null>(null);
   const [editingOrderId, setEditingOrderId] = useState<number | null>(null);
   const [editingLines, setEditingLines] = useState<LigneCommande[]>([]);
   const [allProducts, setAllProducts] = useState<any[]>([]);
@@ -68,10 +68,24 @@ export default function OrdersPage() {
   const [showManualInvoiceModal, setShowManualInvoiceModal] = useState(false);
   const [creatingBL, setCreatingBL] = useState<number | null>(null);
 
-  const toggleDetails = (id: number) => {
-    setExpandedOrderId((prev) => (prev === id ? null : id));
+  const openDetails = (id: number) => {
+    setDetailsOrderId(id);
     if (editingOrderId && editingOrderId !== id) setEditingOrderId(null);
   };
+
+  const closeDetails = useCallback(() => {
+    setDetailsOrderId(null);
+    setEditingOrderId(null);
+  }, []);
+
+  useEffect(() => {
+    if (detailsOrderId === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeDetails();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [detailsOrderId, closeDetails]);
 
   const fetchProducts = useCallback(async () => {
     try {
@@ -249,6 +263,7 @@ export default function OrdersPage() {
   // Stats calculations
   const totalCommandesTTC = filteredOrders.reduce((acc, o) => acc + (o.totalTTC || 0), 0);
   const livreesCount = filteredOrders.filter(o => o.statut === "LIVREE").length;
+  const detailsOrder = detailsOrderId !== null ? orders.find((o) => o.id === detailsOrderId) ?? null : null;
 
   return (
     <div className="box-border flex h-[calc(100dvh-6.25rem)] w-full min-w-0 max-w-full min-h-[540px] flex-col overflow-hidden">
@@ -370,8 +385,7 @@ export default function OrdersPage() {
                 <TableRow><TableCell colSpan={7} className="text-center py-8 text-gray-500">Aucune commande trouvée.</TableCell></TableRow>
               ) : (
                 filteredOrders.map((order) => (
-                  <React.Fragment key={order.id}>
-                    <TableRow className={`border-b border-gray-100 last:border-0 hover:bg-gray-50/50 dark:border-gray-800 dark:hover:bg-gray-800/30 ${expandedOrderId === order.id ? 'bg-gray-50 dark:bg-gray-800/20' : ''}`}>
+                    <TableRow key={order.id} className="border-b border-gray-100 last:border-0 hover:bg-gray-50/50 dark:border-gray-800 dark:hover:bg-gray-800/30">
                       <TableCell className="font-medium text-gray-800 dark:text-gray-200">
                         #{order.id.toString().padStart(5, '0')}
                       </TableCell>
@@ -453,10 +467,10 @@ export default function OrdersPage() {
                       <TableCell className="text-right">
                         <div className="flex items-center justify-end gap-2">
                           <button
-                            onClick={() => toggleDetails(order.id)}
+                            onClick={() => openDetails(order.id)}
                             className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700 transition-colors"
                           >
-                            {expandedOrderId === order.id ? 'Masquer détails' : 'Voir détails'}
+                            Voir détails
                           </button>
                           <select
                             className="rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm font-medium text-gray-700 shadow-sm focus:border-brand-500 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200"
@@ -471,192 +485,228 @@ export default function OrdersPage() {
                         </div>
                       </TableCell>
                     </TableRow>
-                    
-                    {expandedOrderId === order.id && (
-                      <TableRow className="bg-gray-50 dark:bg-gray-800/10 border-b border-gray-100 dark:border-gray-800">
-                        <TableCell colSpan={7} className="p-0">
-                          <div className="p-4 sm:p-6 border-l-4 border-brand-500">
-                            <div className="flex justify-between items-center mb-4">
-                              <h4 className="text-sm font-semibold text-gray-800 dark:text-gray-200 uppercase tracking-wider">
-                                {editingOrderId === order.id ? "Modifier la commande" : "Contenu de la commande"}
-                              </h4>
-                              {editingOrderId !== order.id ? (
-                                <div className="flex gap-3">
-                                  <button
-                                    onClick={() => startEditing(order)}
-                                    className="text-sm text-brand-600 hover:underline font-medium"
-                                  >
-                                    Modifier le contenu
-                                  </button>
-                                  <Link
-                                    href={`/invoices/new?orderId=${order.id}`}
-                                    className="px-3 py-1.5 text-xs font-semibold text-white bg-amber-700 rounded-lg hover:bg-amber-800 transition-colors inline-flex items-center gap-1.5 shadow-xs"
-                                  >
-                                    <span>📦</span> Créer Bon de Livraison / Facture
-                                  </Link>
-                                </div>
-                              ) : (
-                                <div className="flex gap-2">
-                                  <button
-                                    onClick={() => setEditingOrderId(null)}
-                                    className="px-3 py-1.5 text-sm text-gray-600 border rounded-lg hover:bg-gray-100 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700"
-                                  >
-                                    Annuler
-                                  </button>
-                                  <button
-                                    onClick={() => saveOrderItems(order.id)}
-                                    disabled={savingItems}
-                                    className="px-3 py-1.5 text-sm text-white bg-brand-600 rounded-lg hover:bg-brand-700 disabled:opacity-50"
-                                  >
-                                    {savingItems ? "Sauvegarde..." : "Enregistrer"}
-                                  </button>
-                                </div>
-                              )}
-                            </div>
-
-                            <div className="mb-5 grid gap-4 xl:grid-cols-3">
-                              <div className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800/80">
-                                <h5 className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400">Client</h5>
-                                <dl className="space-y-2 text-sm text-gray-700 dark:text-gray-200">
-                                  <div>
-                                    <dt className="text-[11px] uppercase text-gray-400">Nom</dt>
-                                    <dd className="font-medium">{order.utilisateur.nom} {order.utilisateur.prenom}</dd>
-                                  </div>
-                                  <div>
-                                    <dt className="text-[11px] uppercase text-gray-400">Email</dt>
-                                    <dd>{order.utilisateur.email || "—"}</dd>
-                                  </div>
-                                  <div>
-                                    <dt className="text-[11px] uppercase text-gray-400">Téléphone</dt>
-                                    <dd>{order.utilisateur.telephone || "—"}</dd>
-                                  </div>
-                                  <div>
-                                    <dt className="text-[11px] uppercase text-gray-400">Adresse</dt>
-                                    <dd>{order.utilisateur.adresse || "—"}</dd>
-                                  </div>
-                                  <div>
-                                    <dt className="text-[11px] uppercase text-gray-400">Matricule fiscale</dt>
-                                    <dd>{order.utilisateur.matriculeFiscale || "—"}</dd>
-                                  </div>
-                                </dl>
-                              </div>
-
-                              <div className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800/80">
-                                <h5 className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400">Commande</h5>
-                                <dl className="space-y-2 text-sm text-gray-700 dark:text-gray-200">
-                                  <div>
-                                    <dt className="text-[11px] uppercase text-gray-400">N°</dt>
-                                    <dd className="font-medium">#{order.id.toString().padStart(5, '0')}</dd>
-                                  </div>
-                                  <div>
-                                    <dt className="text-[11px] uppercase text-gray-400">Date</dt>
-                                    <dd>{new Date(order.creeLe).toLocaleString("fr-FR")}</dd>
-                                  </div>
-                                  <div>
-                                    <dt className="text-[11px] uppercase text-gray-400">Total</dt>
-                                    <dd className="font-semibold text-brand-600 dark:text-brand-400">{order.total.toLocaleString("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} DT</dd>
-                                  </div>
-                                  <div>
-                                    <dt className="text-[11px] uppercase text-gray-400">Statut</dt>
-                                    <dd><Badge color={getStatusBadgeColor(order.statut) as any}>{getStatusLabel(order.statut)}</Badge></dd>
-                                  </div>
-                                </dl>
-                              </div>
-
-                              <div className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800/80">
-                                <h5 className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400">Stock produit</h5>
-                                <div className="space-y-3">
-                                  {order.lignes.map((ligne) => (
-                                    <div key={`${ligne.produitId}-${ligne.quantite}`} className="rounded-lg border border-gray-100 bg-gray-50 p-2.5 dark:border-gray-700 dark:bg-gray-900/40">
-                                      <p className="text-sm font-medium text-gray-800 dark:text-white">{ligne.produit.nom}</p>
-                                      <div className="mt-2 grid grid-cols-2 gap-2 text-[11px] text-gray-600 dark:text-gray-300">
-                                        <span>Stock: <strong>{ligne.produit.stock ?? 0}</strong></span>
-                                        <span>Qté achat: <strong>{ligne.produit.qteAchat ?? 0}</strong></span>
-                                        <span>Qté vente: <strong>{ligne.produit.qteVente ?? 0}</strong></span>
-                                        <span>Disp. vente: <strong>{ligne.produit.disponibleALaVente ? "Oui" : "Non"}</strong></span>
-                                      </div>
-                                      {(Number(ligne.produit.stock ?? 0) < Number(ligne.quantite)) && (
-                                        <p className="mt-2 rounded-md bg-red-100 px-2 py-1 text-[11px] font-semibold text-red-700 dark:bg-red-900/30 dark:text-red-300">
-                                          ⚠ Stock insuffisant : cette commande sera négative de {Number(ligne.quantite) - Number(ligne.produit.stock ?? 0)} unité(s)
-                                        </p>
-                                      )}
-                                    </div>
-                                  ))}
-                                </div>
-                              </div>
-                            </div>
-                            
-                            {editingOrderId === order.id && (
-                              <div className="mb-4">
-                                <select 
-                                  onChange={addProductToOrder}
-                                  value=""
-                                  className="w-full max-w-md rounded-lg border border-gray-300 bg-white px-3 py-3 text-base min-h-[44px] focus:border-brand-500 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200"
-                                >
-                                  <option value="" disabled>+ Ajouter un produit...</option>
-                                  {allProducts.map(p => (
-                                    <option key={p.id} value={p.id}>
-                                      {p.reference} - {p.nom} ({(p.prix * (1 - (p.remise||0)/100)).toFixed(3)} DT)
-                                    </option>
-                                  ))}
-                                </select>
-                              </div>
-                            )}
-
-                            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                              {(editingOrderId === order.id ? editingLines : order.lignes).map((ligne, idx) => (
-                                <div key={idx} className="relative rounded-xl border border-gray-200 bg-white p-3 shadow-sm dark:border-gray-700 dark:bg-gray-800">
-                                  <p className="font-medium text-sm text-gray-900 dark:text-white line-clamp-2 pr-6" title={ligne.produit.nom}>
-                                    {ligne.produit.nom}
-                                  </p>
-                                  <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">Réf: {ligne.produit.reference}</p>
-                                  
-                                  <div className="mt-3 flex items-center justify-between border-t border-gray-100 pt-3 dark:border-gray-700">
-                                    {editingOrderId === order.id ? (
-                                      <div className="flex items-center gap-2">
-                                        <label className="text-xs text-gray-500">Qté:</label>
-                                        <input
-                                          type="number"
-                                          min="1"
-                                          value={ligne.quantite}
-                                          onChange={(e) => updateLineQty(idx, Math.trunc(parseInt(e.target.value)) || 1)}
-                                          className="w-20 rounded-md border px-3 py-2 text-base min-h-[40px] dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-                                        />
-                                      </div>
-                                    ) : (
-                                      <span className="text-sm text-gray-600 dark:text-gray-300">Qté : <strong>{ligne.quantite}</strong></span>
-                                    )}
-                                    
-                                    <span className="font-semibold text-brand-600 dark:text-brand-400">
-                                      {(ligne.prixUnitaire * ligne.quantite).toLocaleString("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} DT
-                                    </span>
-                                  </div>
-
-                                  {editingOrderId === order.id && (
-                                    <button 
-                                      onClick={() => removeLine(idx)}
-                                      className="absolute top-2 right-2 p-1 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded"
-                                      title="Retirer ce produit"
-                                    >
-                                      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                                      </svg>
-                                    </button>
-                                  )}
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        </TableCell>
-                      </TableRow>
-                    )}
-                  </React.Fragment>
                 ))
               )}
             </TableBody>
           </Table>
         </div>
       </div>
+
+      {/* Modale Détails Commande (type alerte / popup) */}
+      {detailsOrder && (
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-6"
+          onClick={closeDetails}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="order-details-modal-title"
+        >
+          <div
+            className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-gray-900"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* En-tête Modale */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 bg-gray-50 px-5 py-4 dark:border-gray-800 dark:bg-gray-800/60">
+              <div className="flex flex-wrap items-center gap-3">
+                <h3
+                  id="order-details-modal-title"
+                  className="text-base sm:text-lg font-bold text-gray-900 dark:text-white"
+                >
+                  {editingOrderId === detailsOrder.id ? "Modifier la commande" : "Détails de la commande"}{" "}
+                  #{detailsOrder.id.toString().padStart(5, "0")}
+                </h3>
+                <Badge color={getStatusBadgeColor(detailsOrder.statut) as any}>
+                  {getStatusLabel(detailsOrder.statut)}
+                </Badge>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {editingOrderId !== detailsOrder.id ? (
+                  <>
+                    <button
+                      onClick={() => startEditing(detailsOrder)}
+                      className="rounded-lg border border-brand-200 bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-brand-600 hover:bg-brand-50 dark:border-brand-800 dark:bg-gray-800 dark:text-brand-400"
+                    >
+                      Modifier le contenu
+                    </button>
+                    <Link
+                      href={`/invoices/new?orderId=${detailsOrder.id}`}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-amber-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-800 transition-colors shadow-xs"
+                    >
+                      <span>📦</span> Créer BL / Facture
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      onClick={() => setEditingOrderId(null)}
+                      className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs sm:text-sm text-gray-600 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700"
+                    >
+                      Annuler
+                    </button>
+                    <button
+                      onClick={() => saveOrderItems(detailsOrder.id)}
+                      disabled={savingItems}
+                      className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs sm:text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50"
+                    >
+                      {savingItems ? "Sauvegarde..." : "Enregistrer"}
+                    </button>
+                  </>
+                )}
+
+                <button
+                  onClick={closeDetails}
+                  aria-label="Fermer les détails"
+                  className="ml-1 rounded-lg p-1.5 text-gray-400 hover:bg-gray-200 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-gray-200 transition-colors"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            {/* Contenu défilant */}
+            <div className="flex-1 overflow-y-auto p-5 sm:p-6">
+              <div className="mb-5 grid gap-4 xl:grid-cols-3">
+                <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-4 dark:border-gray-700 dark:bg-gray-800/80">
+                  <h5 className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400">Client</h5>
+                  <dl className="space-y-2 text-sm text-gray-700 dark:text-gray-200">
+                    <div>
+                      <dt className="text-[11px] uppercase text-gray-400">Nom</dt>
+                      <dd className="font-medium">{detailsOrder.utilisateur.nom} {detailsOrder.utilisateur.prenom}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[11px] uppercase text-gray-400">Email</dt>
+                      <dd>{detailsOrder.utilisateur.email || "—"}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[11px] uppercase text-gray-400">Téléphone</dt>
+                      <dd>{detailsOrder.utilisateur.telephone || "—"}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[11px] uppercase text-gray-400">Adresse</dt>
+                      <dd>{detailsOrder.utilisateur.adresse || "—"}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[11px] uppercase text-gray-400">Matricule fiscale</dt>
+                      <dd>{detailsOrder.utilisateur.matriculeFiscale || "—"}</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-4 dark:border-gray-700 dark:bg-gray-800/80">
+                  <h5 className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400">Commande</h5>
+                  <dl className="space-y-2 text-sm text-gray-700 dark:text-gray-200">
+                    <div>
+                      <dt className="text-[11px] uppercase text-gray-400">N°</dt>
+                      <dd className="font-medium">#{detailsOrder.id.toString().padStart(5, '0')}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[11px] uppercase text-gray-400">Date</dt>
+                      <dd>{new Date(detailsOrder.creeLe).toLocaleString("fr-FR")}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[11px] uppercase text-gray-400">Total</dt>
+                      <dd className="font-semibold text-brand-600 dark:text-brand-400">{detailsOrder.total.toLocaleString("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} DT</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[11px] uppercase text-gray-400">Statut</dt>
+                      <dd><Badge color={getStatusBadgeColor(detailsOrder.statut) as any}>{getStatusLabel(detailsOrder.statut)}</Badge></dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-4 dark:border-gray-700 dark:bg-gray-800/80">
+                  <h5 className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400">Stock produit</h5>
+                  <div className="space-y-3">
+                    {detailsOrder.lignes.map((ligne) => (
+                      <div key={`${ligne.produitId}-${ligne.quantite}`} className="rounded-lg border border-gray-200 bg-white p-2.5 dark:border-gray-700 dark:bg-gray-900/40">
+                        <p className="text-sm font-medium text-gray-800 dark:text-white">{ligne.produit.nom}</p>
+                        <div className="mt-2 grid grid-cols-2 gap-2 text-[11px] text-gray-600 dark:text-gray-300">
+                          <span>Stock: <strong>{ligne.produit.stock ?? 0}</strong></span>
+                          <span>Qté achat: <strong>{ligne.produit.qteAchat ?? 0}</strong></span>
+                          <span>Qté vente: <strong>{ligne.produit.qteVente ?? 0}</strong></span>
+                          <span>Disp. vente: <strong>{ligne.produit.disponibleALaVente ? "Oui" : "Non"}</strong></span>
+                        </div>
+                        {(Number(ligne.produit.stock ?? 0) < Number(ligne.quantite)) && (
+                          <p className="mt-2 rounded-md bg-red-100 px-2 py-1 text-[11px] font-semibold text-red-700 dark:bg-red-900/30 dark:text-red-300">
+                            ⚠ Stock insuffisant : cette commande sera négative de {Number(ligne.quantite) - Number(ligne.produit.stock ?? 0)} unité(s)
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {editingOrderId === detailsOrder.id && (
+                <div className="mb-4">
+                  <select
+                    onChange={addProductToOrder}
+                    value=""
+                    className="w-full max-w-md rounded-lg border border-gray-300 bg-white px-3 py-3 text-base min-h-[44px] focus:border-brand-500 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200"
+                  >
+                    <option value="" disabled>+ Ajouter un produit...</option>
+                    {allProducts.map(p => (
+                      <option key={p.id} value={p.id}>
+                        {p.reference} - {p.nom} ({(p.prix * (1 - (p.remise||0)/100)).toFixed(3)} DT)
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              <h5 className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400">
+                Articles ({(editingOrderId === detailsOrder.id ? editingLines : detailsOrder.lignes).length})
+              </h5>
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {(editingOrderId === detailsOrder.id ? editingLines : detailsOrder.lignes).map((ligne, idx) => (
+                  <div key={idx} className="relative rounded-xl border border-gray-200 bg-white p-3 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+                    <p className="font-medium text-sm text-gray-900 dark:text-white line-clamp-2 pr-6" title={ligne.produit.nom}>
+                      {ligne.produit.nom}
+                    </p>
+                    <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">Réf: {ligne.produit.reference}</p>
+
+                    <div className="mt-3 flex items-center justify-between border-t border-gray-100 pt-3 dark:border-gray-700">
+                      {editingOrderId === detailsOrder.id ? (
+                        <div className="flex items-center gap-2">
+                          <label className="text-xs text-gray-500">Qté:</label>
+                          <input
+                            type="number"
+                            min="1"
+                            value={ligne.quantite}
+                            onChange={(e) => updateLineQty(idx, Math.trunc(parseInt(e.target.value)) || 1)}
+                            className="w-20 rounded-md border px-3 py-2 text-base min-h-[40px] dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                          />
+                        </div>
+                      ) : (
+                        <span className="text-sm text-gray-600 dark:text-gray-300">Qté : <strong>{ligne.quantite}</strong></span>
+                      )}
+
+                      <span className="font-semibold text-brand-600 dark:text-brand-400">
+                        {(ligne.prixUnitaire * ligne.quantite).toLocaleString("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} DT
+                      </span>
+                    </div>
+
+                    {editingOrderId === detailsOrder.id && (
+                      <button
+                        onClick={() => removeLine(idx)}
+                        className="absolute top-2 right-2 p-1 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded"
+                        title="Retirer ce produit"
+                      >
+                        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {selectedOrderForInvoice && (
         <InvoiceEditorModal
