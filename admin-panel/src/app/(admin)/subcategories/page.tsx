@@ -5,6 +5,7 @@ import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import { Table, TableBody, TableCell, TableHeader, TableRow } from "@/components/ui/table";
 import Badge from "@/components/ui/badge/Badge";
 import FeaturedProductsModal from "./FeaturedProductsModal";
+import { downloadSubcategoryCatalogPdf } from "@/utils/subcategoryCatalogPdf";
 
 const API_URL = getApiUrl();
 
@@ -56,6 +57,19 @@ export default function SubcategoriesPage() {
   const [saving, setSaving] = useState(false);
   const [deleteId, setDeleteId] = useState<number | null>(null);
   const [featuredModalId, setFeaturedModalId] = useState<SousCategorie | null>(null);
+  const [generatingPdfId, setGeneratingPdfId] = useState<number | null>(null);
+
+  const handleDownloadPdf = async (sub: SousCategorie) => {
+    if (generatingPdfId !== null) return;
+    setGeneratingPdfId(sub.id);
+    try {
+      await downloadSubcategoryCatalogPdf(sub.id, sub.nom);
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : "Erreur lors de la génération du PDF");
+    } finally {
+      setGeneratingPdfId(null);
+    }
+  };
 
   // Products panel
   const [selectedSub, setSelectedSub] = useState<SousCategorie | null>(null);
@@ -418,6 +432,21 @@ export default function SubcategoriesPage() {
                           Produits
                         </button>
                         <button
+                          onClick={() => handleDownloadPdf(item)}
+                          disabled={generatingPdfId === item.id || item._count.produits === 0}
+                          title={item._count.produits === 0 ? "Aucun produit dans cette sous-catégorie" : `Générer le catalogue PDF (${item.nom})`}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-200 dark:bg-sky-500/10 dark:text-sky-300 dark:border-sky-800 rounded-lg hover:bg-sky-100 dark:hover:bg-sky-500/20 disabled:opacity-45 disabled:cursor-not-allowed transition-colors"
+                        >
+                          {generatingPdfId === item.id ? (
+                            <span className="h-3 w-3 animate-spin rounded-full border-2 border-sky-600 border-t-transparent" />
+                          ) : (
+                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                          )}
+                          {generatingPdfId === item.id ? "PDF..." : "PDF"}
+                        </button>
+                        <button
                           onClick={() => setFeaturedModalId(item)}
                           className="text-xs font-medium text-amber-500 hover:text-amber-700 px-2 py-1 rounded hover:bg-amber-50 dark:hover:bg-amber-500/10 transition-colors"
                         >
@@ -461,6 +490,20 @@ export default function SubcategoriesPage() {
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
+                <button
+                  onClick={() => handleDownloadPdf(selectedSub)}
+                  disabled={generatingPdfId === selectedSub.id || subProducts.length === 0}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-200 dark:bg-sky-500/10 dark:text-sky-300 dark:border-sky-800 hover:bg-sky-100 disabled:opacity-45 disabled:cursor-not-allowed transition-colors"
+                >
+                  {generatingPdfId === selectedSub.id ? (
+                    <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-sky-600 border-t-transparent" />
+                  ) : (
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  )}
+                  {generatingPdfId === selectedSub.id ? "Génération..." : "Catalogue PDF"}
+                </button>
                 <button
                   onClick={() => { openEdit(selectedSub); }}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"

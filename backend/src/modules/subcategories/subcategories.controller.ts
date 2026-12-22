@@ -85,3 +85,21 @@ export const setFeaturedProducts = async (req: Request, res: Response) => {
     res.status(500).json({ error: err.message });
   }
 };
+
+export const downloadCatalogPdf = async (req: Request, res: Response) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isFinite(id) || id <= 0) {
+      return res.status(400).json({ error: 'ID de sous-catégorie invalide' });
+    }
+    const { generateSubcategoryCatalogPdf } = await import('./subcategories-pdf.service');
+    const { buffer, filename } = await generateSubcategoryCatalogPdf(id);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.setHeader('Content-Length', String(buffer.length));
+    res.send(buffer);
+  } catch (err: any) {
+    const status = err?.message === 'Sous-catégorie introuvable' ? 404 : 500;
+    res.status(status).json({ error: err?.message || 'Erreur lors de la génération du catalogue PDF' });
+  }
+};
