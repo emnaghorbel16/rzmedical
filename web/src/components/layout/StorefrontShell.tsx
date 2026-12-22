@@ -10,6 +10,7 @@ import { useCategory } from "@/providers/CategoryProvider";
 import { cn } from "@/lib/cn";
 import type { CategorieListItem, MarqueListItem } from "@/lib/types";
 import { imageUrl } from "@/lib/api";
+import { groupSubcategories } from "@/lib/slug";
 import type { ReactNode } from "react";
 import {
   ChevronDownIcon,
@@ -63,11 +64,14 @@ export function StorefrontShell({
     return withLogo.filter((m) => m.nom.toLowerCase().includes(q));
   }, [marques, brandSearch]);
 
-  // Si une catégorie est sélectionnée, on cible ses sous-catégories.
+  // Si une catégorie est sélectionnée, on cible ses sous-catégories (fusionnées par slug).
   const activeCat = selectedCategory
     ? categories.find((c) => c.id === selectedCategory.id) ?? selectedCategory
     : null;
-  const activeSubs = activeCat?.sousCategories ?? [];
+  const activeSubs = useMemo(
+    () => groupSubcategories(activeCat?.sousCategories ?? []),
+    [activeCat],
+  );
 
   const hasDiscountBar = isAuthenticated && Boolean(user?.remise && user.remise > 0);
   const topOffset = 112 + (hasDiscountBar ? 37 : 0);
@@ -200,15 +204,19 @@ export function StorefrontShell({
                       Aucune sous-catégorie disponible.
                     </li>
                   ) : (
-                    activeSubs.map((sub) => (
-                      <li key={sub.id}>
+                    activeSubs.map((group) => (
+                      <li key={group.key}>
                         <Link
-                          href={`/catalogue?sousCategorieId=${sub.id}`}
+                          href={
+                            group.ids.length > 1
+                              ? `/catalogue?sousCategorieIds=${group.idsParam}`
+                              : `/catalogue?sousCategorieId=${group.primary.id}`
+                          }
                           onClick={closeMobileMenu}
                           className="group flex w-full items-center gap-3 rounded-md px-3 py-2 text-[13px] font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-navy-900"
                         >
                           <PackageIcon size={16} className="shrink-0 text-slate-400 transition-colors duration-150 group-hover:text-azure-600" />
-                          <span className="flex-1 truncate">{sub.nom}</span>
+                          <span className="flex-1 truncate">{group.primary.nom}</span>
                           <ChevronDownIcon size={14} className="shrink-0 -rotate-90 text-slate-300 transition-colors duration-150 group-hover:text-azure-600" />
                         </Link>
                       </li>

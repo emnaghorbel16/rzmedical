@@ -42,13 +42,25 @@ function num(v: string | string[] | undefined): number | undefined {
   const n = Number(s);
   return Number.isFinite(n) ? n : undefined;
 }
+function numList(v: string | string[] | undefined): number[] | undefined {
+  const s = one(v);
+  if (!s) return undefined;
+  const nums = s
+    .split(",")
+    .map((x) => Number(x.trim()))
+    .filter((n) => Number.isFinite(n) && n > 0);
+  return nums.length > 0 ? nums : undefined;
+}
 
 function parseFilters(sp: SearchParams): ProductFilters {
   const sort = one(sp.sort);
   const filter = one(sp.filter);
+  const rawMulti = one(sp.sousCategorieIds) ?? (one(sp.sousCategorieId)?.includes(",") ? one(sp.sousCategorieId) : undefined);
+  const sousCategorieIds = numList(rawMulti);
   return {
     categorieId: num(sp.categorieId),
-    sousCategorieId: num(sp.sousCategorieId),
+    sousCategorieId: sousCategorieIds ? undefined : num(sp.sousCategorieId),
+    sousCategorieIds,
     marqueId: num(sp.marqueId),
     q: one(sp.q)?.trim() || undefined,
     promo: one(sp.promo) === "1" ? true : undefined,
@@ -94,15 +106,21 @@ export default async function CataloguePage({
   const totalProducts = paginated.totalProducts;
   const totalPages = paginated.totalPages;
 
+  const activeSubList = filters.sousCategorieIds?.length
+    ? subcategories.filter((s) => filters.sousCategorieIds!.includes(s.id))
+    : filters.sousCategorieId
+      ? subcategories.filter((s) => s.id === filters.sousCategorieId)
+      : [];
+  const subcategory =
+    activeSubList.find((s) => /[àâäéèêëîïôöùûüç]/i.test(s.nom)) ?? activeSubList[0];
+
   // Intitulé contextuel
   let heading = "Tous les produits";
   if (filters.q) heading = `Résultats pour « ${filters.q} »`;
   else if (filters.filter === "new") heading = "Nouveautés";
   else if (filters.promo || filters.filter === "promo") heading = "Promotions";
-  else if (filters.sousCategorieId) {
-    heading =
-      subcategories.find((s) => s.id === filters.sousCategorieId)?.nom ??
-      heading;
+  else if (subcategory) {
+    heading = subcategory.nom;
   } else if (filters.marqueId) {
     heading = brands.find((b) => b.id === filters.marqueId)?.nom ?? heading;
   } else if (filters.categorieId) {
@@ -112,15 +130,12 @@ export default async function CataloguePage({
 
   const activeCount =
     (filters.categorieId ? 1 : 0) +
-    (filters.sousCategorieId ? 1 : 0) +
+    (filters.sousCategorieId || filters.sousCategorieIds?.length ? 1 : 0) +
     (filters.marqueId ? 1 : 0) +
     (filters.promo ? 1 : 0) +
     (filters.disponible ? 1 : 0) +
     (filters.minPrix || filters.maxPrix ? 1 : 0);
 
-  const subcategory = filters.sousCategorieId
-    ? subcategories.find((s) => s.id === filters.sousCategorieId)
-    : undefined;
   const category = filters.categorieId
     ? categories.find((c) => c.id === filters.categorieId)
     : undefined;
@@ -130,6 +145,7 @@ export default async function CataloguePage({
 
   const bannerName = subcategory?.nom ?? category?.nom ?? marque?.nom;
   const bannerImage =
+    activeSubList.find((s) => s.image)?.image ??
     subcategory?.image ??
     (category
       ? subcategories.find((s) => s.categorieId === category.id && s.image)?.image

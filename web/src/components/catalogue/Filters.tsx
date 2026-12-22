@@ -10,6 +10,7 @@ import type {
 import { Button } from "@/components/ui/Button";
 import { CheckIcon, ChevronDownIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
+import { groupSubcategories } from "@/lib/slug";
 
 interface FiltersProps {
   categories: CategorieListItem[];
@@ -35,7 +36,17 @@ export function Filters({
   const searchParams = useSearchParams();
 
   const categorieId = searchParams.get("categorieId") ?? currentCategorieId;
+  const sousCategorieIds = searchParams.get("sousCategorieIds");
   const sousCategorieId = searchParams.get("sousCategorieId") ?? currentSousCategorieId;
+  const activeSubIds = useMemo(() => {
+    const raw = sousCategorieIds ?? sousCategorieId ?? "";
+    return new Set(
+      raw
+        .split(",")
+        .map((s) => Number(s.trim()))
+        .filter((n) => Number.isFinite(n) && n > 0),
+    );
+  }, [sousCategorieIds, sousCategorieId]);
   const marqueId = searchParams.get("marqueId");
   const promo = searchParams.get("promo");
   const disponible = searchParams.get("disponible");
@@ -76,11 +87,12 @@ export function Filters({
     [searchParams, router, pathname, onNavigate],
   );
 
-  // Sous-catégories affichées : limitées à la catégorie sélectionnée le cas échéant.
+  // Sous-catégories affichées : limitées à la catégorie sélectionnée le cas échéant et fusionnées par slug.
   const visibleSubs = useMemo(() => {
-    if (!categorieId) return subcategories;
-    const id = Number(categorieId);
-    return subcategories.filter((s) => s.categorie?.id === id);
+    const filtered = !categorieId
+      ? subcategories
+      : subcategories.filter((s) => s.categorie?.id === Number(categorieId));
+    return groupSubcategories(filtered);
   }, [subcategories, categorieId]);
 
   const visibleBrands = useMemo(() => {
@@ -91,7 +103,7 @@ export function Filters({
 
   const activeCount =
     (!hideCategory && categorieId ? 1 : 0) +
-    (sousCategorieId ? 1 : 0) +
+    (activeSubIds.size > 0 ? 1 : 0) +
     (marqueId ? 1 : 0) +
     (promo ? 1 : 0) +
     (disponible ? 1 : 0) +
@@ -101,6 +113,7 @@ export function Filters({
     const params = new URLSearchParams(searchParams.toString());
     const keysToReset = [
       "sousCategorieId",
+      "sousCategorieIds",
       "marqueId",
       "promo",
       "disponible",
@@ -144,7 +157,12 @@ export function Filters({
           <OptionButton
             selected={!categorieId}
             onClick={() =>
-              commit({ categorieId: null, sousCategorieId: null, marqueId: null })
+              commit({
+                categorieId: null,
+                sousCategorieId: null,
+                sousCategorieIds: null,
+                marqueId: null,
+              })
             }
           >
             Toutes les catégories
@@ -157,6 +175,7 @@ export function Filters({
                 commit({
                   categorieId: String(cat.id),
                   sousCategorieId: null,
+                  sousCategorieIds: null,
                   marqueId: null,
                 })
               }
@@ -175,18 +194,22 @@ export function Filters({
           onToggle={() => toggleSection("sousCategorie")}
         >
           <OptionButton
-            selected={!sousCategorieId}
-            onClick={() => commit({ sousCategorieId: null })}
+            selected={activeSubIds.size === 0}
+            onClick={() => commit({ sousCategorieId: null, sousCategorieIds: null })}
           >
             Toutes
           </OptionButton>
-          {visibleSubs.map((sub) => (
+          {visibleSubs.map((group) => (
             <OptionButton
-              key={sub.id}
-              selected={sousCategorieId === String(sub.id)}
-              onClick={() => commit({ sousCategorieId: String(sub.id) })}
+              key={group.key}
+              selected={group.ids.some((id) => activeSubIds.has(id))}
+              onClick={() =>
+                group.ids.length > 1
+                  ? commit({ sousCategorieIds: group.idsParam, sousCategorieId: null })
+                  : commit({ sousCategorieId: String(group.primary.id), sousCategorieIds: null })
+              }
             >
-              {sub.nom}
+              {group.primary.nom}
             </OptionButton>
           ))}
         </FilterSection>

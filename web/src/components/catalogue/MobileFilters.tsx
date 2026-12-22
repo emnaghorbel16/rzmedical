@@ -33,7 +33,10 @@ export function MobileFilters({
   const searchParams = useSearchParams();
 
   const categorieId = searchParams.get("categorieId") ?? currentCategorieId;
-  const sousCategorieId = searchParams.get("sousCategorieId") ?? currentSousCategorieId;
+  const sousCategorieId =
+    searchParams.get("sousCategorieIds") ??
+    searchParams.get("sousCategorieId") ??
+    currentSousCategorieId;
   const marqueId = searchParams.get("marqueId");
   const promo = searchParams.get("promo");
   const disponible = searchParams.get("disponible");

@@ -29,6 +29,15 @@ function num(v: string | string[] | undefined): number | undefined {
   const n = Number(s);
   return Number.isFinite(n) ? n : undefined;
 }
+function numList(v: string | string[] | undefined): number[] | undefined {
+  const s = one(v);
+  if (!s) return undefined;
+  const nums = s
+    .split(",")
+    .map((x) => Number(x.trim()))
+    .filter((n) => Number.isFinite(n) && n > 0);
+  return nums.length > 0 ? nums : undefined;
+}
 
 export async function CategoryCatalog({
   category,
@@ -38,10 +47,13 @@ export async function CategoryCatalog({
 }: CategoryCatalogProps) {
   const sort = one(searchParams.sort);
   const q = one(searchParams.q)?.trim() || undefined;
+  const subIds = numList(searchParams.sousCategorieIds);
+  const singleSubId = subIds ? undefined : num(searchParams.sousCategorieId);
 
   const filters = {
     categorieId: category.id,
-    sousCategorieId: num(searchParams.sousCategorieId),
+    sousCategorieId: singleSubId,
+    sousCategorieIds: subIds,
     marqueId: num(searchParams.marqueId),
     q,
     promo: forcedFilters?.promo ?? (one(searchParams.promo) === "1" ? true : undefined),
@@ -68,23 +80,29 @@ export async function CategoryCatalog({
 
   const products = paginated.products;
 
+  const activeSubList = subIds
+    ? subcategories.filter((s) => subIds.includes(s.id))
+    : singleSubId
+      ? subcategories.filter((s) => s.id === singleSubId)
+      : [];
+  const subcategory =
+    activeSubList.find((s) => /[àâäéèêëîïôöùûüç]/i.test(s.nom)) ?? activeSubList[0];
+
   let heading = customHeading ?? category.nom;
   if (q) heading = `Résultats pour « ${q} »`;
-  else if (filters.sousCategorieId) {
-    heading = subcategories.find((s) => s.id === filters.sousCategorieId)?.nom ?? heading;
+  else if (subcategory) {
+    heading = subcategory.nom;
   } else if (filters.marqueId) {
     heading = brands.find((b) => b.id === filters.marqueId)?.nom ?? heading;
   }
 
-  const subcategory = filters.sousCategorieId
-    ? subcategories.find((s) => s.id === filters.sousCategorieId)
-    : undefined;
   const marque = filters.marqueId
     ? brands.find((m) => m.id === filters.marqueId)
     : undefined;
 
   const bannerName = subcategory?.nom ?? marque?.nom;
-  const bannerImage = subcategory?.image ?? marque?.logo;
+  const bannerImage =
+    activeSubList.find((s) => s.image)?.image ?? subcategory?.image ?? marque?.logo;
   
   const baseBreadcrumb = [{ label: category.nom, href: `/${category.nom.toLowerCase()}` }];
   const bannerBreadcrumb = subcategory
@@ -131,7 +149,13 @@ export async function CategoryCatalog({
                 brands={brands}
                 hideCategory={true}
                 currentCategorieId={filters.categorieId ? String(filters.categorieId) : undefined}
-                currentSousCategorieId={filters.sousCategorieId ? String(filters.sousCategorieId) : undefined}
+                currentSousCategorieId={
+                  filters.sousCategorieIds?.length
+                    ? filters.sousCategorieIds.join(",")
+                    : filters.sousCategorieId
+                      ? String(filters.sousCategorieId)
+                      : undefined
+                }
               />
             </div>
           </aside>
@@ -147,7 +171,13 @@ export async function CategoryCatalog({
                   brands={brands}
                   hideCategory={true}
                   currentCategorieId={filters.categorieId ? String(filters.categorieId) : undefined}
-                  currentSousCategorieId={filters.sousCategorieId ? String(filters.sousCategorieId) : undefined}
+                  currentSousCategorieId={
+                    filters.sousCategorieIds?.length
+                      ? filters.sousCategorieIds.join(",")
+                      : filters.sousCategorieId
+                        ? String(filters.sousCategorieId)
+                        : undefined
+                  }
                 />
               </div>
               <div className="ml-auto w-[180px]">

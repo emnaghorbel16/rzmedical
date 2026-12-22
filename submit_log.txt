@@ -3119,3 +3119,3389 @@
 [2026-11-02T08:42:07.348Z] 
 ⏰ Relancez le script demain pour soumettre les 936 URLs restantes.
 [2026-11-02T08:42:07.351Z]    Le script reprend automatiquement là où il s'est arrêté.
+[2026-11-03T07:10:55.430Z] 📋 Total URLs : 1745
+[2026-11-03T07:10:55.598Z] ✅ Déjà soumises : 809
+[2026-11-03T07:10:55.599Z] ⏳ Restantes à soumettre : 936
+[2026-11-03T07:10:55.599Z] 
+🚀 Soumission du lot de 200 URLs (limite API : 200/jour)...
+[2026-11-03T07:10:55.600Z] 🔑 Obtention du token OAuth2...
+[2026-11-03T07:10:55.841Z] ✅ Token obtenu !
+[2026-11-03T07:10:58.448Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-B7644D06 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:10:59.079Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-1577CFA9 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global",
+          "consumer": "projects/456415814052",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:01.933Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-152889BC → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:02.653Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-152889C3 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global",
+          "consumer": "projects/456415814052",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:03.219Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-7017C641 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "consumer": "projects/456415814052",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_location": "global"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:03.810Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-985A3A58 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "service": "indexing.googleapis.com",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:04.393Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-ED3DAC36 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_location": "global",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "consumer": "projects/456415814052",
+          "window_start_time": "1793606400",
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:04.957Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-88C63872 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:05.519Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-625923A7 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global",
+          "consumer": "projects/456415814052",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:06.073Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-15EEB335 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "consumer": "projects/456415814052",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_location": "global"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:06.637Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-B7644D04 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "service": "indexing.googleapis.com",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:07.200Z]   ⚠️  [429] https://randzmedical.com/produit/ANES-1522BDEB → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_location": "global",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "consumer": "projects/456415814052",
+          "window_start_time": "1793606400",
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:07.756Z]   ⚠️  [429] https://randzmedical.com/produit/ANES-2D5147F2 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "quota_location": "global",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "consumer": "projects/456415814052",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "window_start_time": "1793606400",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:08.338Z]   ⚠️  [429] https://randzmedical.com/produit/ANES-FB3C645A → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_location": "global",
+          "service": "indexing.googleapis.com",
+          "quota_limit_value": "200",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:08.913Z]   ⚠️  [429] https://randzmedical.com/produit/ANES-ED3DAA20 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "consumer": "projects/456415814052",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_location": "global"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:09.475Z]   ⚠️  [429] https://randzmedical.com/produit/ANES-6005C17F → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "service": "indexing.googleapis.com",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:10.043Z]   ⚠️  [429] https://randzmedical.com/produit/ANES-17DE4CAF → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_location": "global",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "consumer": "projects/456415814052",
+          "window_start_time": "1793606400",
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:10.604Z]   ⚠️  [429] https://randzmedical.com/produit/ANES-17DE4CB1 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "quota_location": "global",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "consumer": "projects/456415814052",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "window_start_time": "1793606400",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:11.174Z]   ⚠️  [429] https://randzmedical.com/produit/ANES-ED3DAA22 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_location": "global",
+          "service": "indexing.googleapis.com",
+          "quota_limit_value": "200",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:11.738Z]   ⚠️  [429] https://randzmedical.com/produit/ANES-76D0A91F → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "window_start_time": "1793606400",
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:12.312Z]   ⚠️  [429] https://randzmedical.com/produit/ANES-17DE4CB0 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "quota_location": "global",
+          "quota_unit": "1/d/{project}",
+          "service": "indexing.googleapis.com",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:12.873Z]   ⚠️  [429] https://randzmedical.com/produit/ANES-76D0A921 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com",
+          "quota_limit_value": "200",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:13.444Z]   ⚠️  [429] https://randzmedical.com/produit/ANES-17DE4CAE → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_unit": "1/d/{project}",
+          "window_start_time": "1793606400",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:13.998Z]   ⚠️  [429] https://randzmedical.com/produit/ANES-17DE4CB3 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_location": "global",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:14.552Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B7644021 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "window_start_time": "1793606400",
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:15.127Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B764400F → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "quota_location": "global",
+          "quota_unit": "1/d/{project}",
+          "service": "indexing.googleapis.com",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:15.688Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B7644023 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com",
+          "quota_limit_value": "200",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:16.248Z]   ⚠️  [429] https://randzmedical.com/produit/INST-035AAA08 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_unit": "1/d/{project}",
+          "window_start_time": "1793606400",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:16.819Z]   ⚠️  [429] https://randzmedical.com/produit/INST-492F8B11 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_location": "global",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:17.373Z]   ⚠️  [429] https://randzmedical.com/produit/INST-2DE9D177 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:17.940Z]   ⚠️  [429] https://randzmedical.com/produit/INST-985B5240 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "consumer": "projects/456415814052",
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:18.505Z]   ⚠️  [429] https://randzmedical.com/produit/INST-2DE9D17D → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "consumer": "projects/456415814052",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:19.073Z]   ⚠️  [429] https://randzmedical.com/produit/INST-156EF8AE → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "consumer": "projects/456415814052",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "window_start_time": "1793606400"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:19.663Z]   ⚠️  [429] https://randzmedical.com/produit/INST-985AEE10 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "consumer": "projects/456415814052",
+          "service": "indexing.googleapis.com",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:20.223Z]   ⚠️  [429] https://randzmedical.com/produit/INST-2DE9D17F → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:20.793Z]   ⚠️  [429] https://randzmedical.com/produit/INST-15BEF991 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "consumer": "projects/456415814052",
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:21.391Z]   ⚠️  [429] https://randzmedical.com/produit/INST-150CC383 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "consumer": "projects/456415814052",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:21.948Z]   ⚠️  [429] https://randzmedical.com/produit/INST-150CC381 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "consumer": "projects/456415814052",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "window_start_time": "1793606400"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:22.637Z]   ⚠️  [429] https://randzmedical.com/produit/INST-150CC37F → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "consumer": "projects/456415814052",
+          "service": "indexing.googleapis.com",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:23.203Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B2064EAB → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "indexing.googleapis.com",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit_value": "200",
+          "quota_location": "global",
+          "consumer": "projects/456415814052",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:23.758Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B2064EB4 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global",
+          "service": "indexing.googleapis.com",
+          "quota_limit_value": "200",
+          "quota_unit": "1/d/{project}",
+          "consumer": "projects/456415814052",
+          "window_start_time": "1793606400"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:24.333Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B2064EA8 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "indexing.googleapis.com",
+          "quota_location": "global",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "consumer": "projects/456415814052",
+          "quota_limit_value": "200"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:24.913Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B206494F → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "window_start_time": "1793606400",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "consumer": "projects/456415814052",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:25.470Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B206494D → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global",
+          "window_start_time": "1793606400",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:26.056Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B2064949 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "indexing.googleapis.com",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit_value": "200",
+          "quota_location": "global",
+          "consumer": "projects/456415814052",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:26.632Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B2064947 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global",
+          "service": "indexing.googleapis.com",
+          "quota_limit_value": "200",
+          "quota_unit": "1/d/{project}",
+          "consumer": "projects/456415814052",
+          "window_start_time": "1793606400"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:27.195Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B2064951 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "indexing.googleapis.com",
+          "quota_location": "global",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "consumer": "projects/456415814052",
+          "quota_limit_value": "200"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:27.768Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B2064945 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "window_start_time": "1793606400",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "consumer": "projects/456415814052",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:28.339Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B2064EB6 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global",
+          "window_start_time": "1793606400",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:28.932Z]   ⚠️  [429] https://randzmedical.com/produit/INST-1531AFAF → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:29.502Z]   ⚠️  [429] https://randzmedical.com/produit/INST-1531AFB2 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "indexing.googleapis.com",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:30.059Z]   ⚠️  [429] https://randzmedical.com/produit/INST-150CC38E → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_unit": "1/d/{project}",
+          "window_start_time": "1793606400",
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:30.609Z]   ⚠️  [429] https://randzmedical.com/produit/INST-150CC38C → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "consumer": "projects/456415814052",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:31.168Z]   ⚠️  [429] https://randzmedical.com/produit/INST-150CC388 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_location": "global",
+          "consumer": "projects/456415814052",
+          "service": "indexing.googleapis.com",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:31.740Z]   ⚠️  [429] https://randzmedical.com/produit/INST-150CC386 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:32.298Z]   ⚠️  [429] https://randzmedical.com/produit/INST-158DAB9B → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "indexing.googleapis.com",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:32.858Z]   ⚠️  [429] https://randzmedical.com/produit/INST-2DE9D239 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_unit": "1/d/{project}",
+          "window_start_time": "1793606400",
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:33.414Z]   ⚠️  [429] https://randzmedical.com/produit/INST-2DE9D237 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "consumer": "projects/456415814052",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:33.974Z]   ⚠️  [429] https://randzmedical.com/produit/INST-15D93622 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_location": "global",
+          "consumer": "projects/456415814052",
+          "service": "indexing.googleapis.com",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:34.524Z]   ⚠️  [429] https://randzmedical.com/produit/INST-15D93620 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "consumer": "projects/456415814052",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:35.102Z]   ⚠️  [429] https://randzmedical.com/produit/INST-1531AFB7 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com",
+          "window_start_time": "1793606400",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:35.673Z]   ⚠️  [429] https://randzmedical.com/produit/INST-2DE9D153 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_unit": "1/d/{project}",
+          "service": "indexing.googleapis.com",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:36.249Z]   ⚠️  [429] https://randzmedical.com/produit/INST-30A0FB70 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "quota_location": "global",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:36.812Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B7644006 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "indexing.googleapis.com",
+          "consumer": "projects/456415814052",
+          "window_start_time": "1793606400",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "quota_location": "global",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:37.377Z]   ⚠️  [429] https://randzmedical.com/produit/INST-15D93624 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "consumer": "projects/456415814052",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:37.930Z]   ⚠️  [429] https://randzmedical.com/produit/INST-15FCB613 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com",
+          "window_start_time": "1793606400",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:38.490Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B7644001 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_unit": "1/d/{project}",
+          "service": "indexing.googleapis.com",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:39.058Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B7643FFF → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "quota_location": "global",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:39.640Z]   ⚠️  [429] https://randzmedical.com/produit/INST-15D9361E → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "indexing.googleapis.com",
+          "consumer": "projects/456415814052",
+          "window_start_time": "1793606400",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "quota_location": "global",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:40.203Z]   ⚠️  [429] https://randzmedical.com/produit/INST-2DE9D151 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_unit": "1/d/{project}",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "window_start_time": "1793606400",
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:40.763Z]   ⚠️  [429] https://randzmedical.com/produit/INST-15D9361C → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "consumer": "projects/456415814052",
+          "service": "indexing.googleapis.com",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:41.325Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B7644004 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "consumer": "projects/456415814052",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:41.883Z]   ⚠️  [429] https://randzmedical.com/produit/INST-1531AFB4 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:42.458Z]   ⚠️  [429] https://randzmedical.com/produit/INST-15D93626 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "indexing.googleapis.com",
+          "quota_location": "global",
+          "quota_unit": "1/d/{project}",
+          "consumer": "projects/456415814052",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:43.018Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B764401F → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_unit": "1/d/{project}",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "window_start_time": "1793606400",
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:43.578Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B7644019 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "consumer": "projects/456415814052",
+          "service": "indexing.googleapis.com",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:44.148Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B7644017 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "consumer": "projects/456415814052",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_unit": "1/d/{project}",
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:44.719Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B764401D → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:45.284Z]   ⚠️  [429] https://randzmedical.com/produit/INST-1531AFB9 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "indexing.googleapis.com",
+          "quota_location": "global",
+          "quota_unit": "1/d/{project}",
+          "consumer": "projects/456415814052",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "quota_limit_value": "200",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:45.844Z]   ⚠️  [429] https://randzmedical.com/produit/INST-15D93628 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_limit_value": "200",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:46.403Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B7644013 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "window_start_time": "1793606400",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_location": "global",
+          "consumer": "projects/456415814052"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:46.982Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B764400D → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global",
+          "window_start_time": "1793606400",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}",
+          "consumer": "projects/456415814052",
+          "quota_limit_value": "200"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:47.543Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B764400A → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_unit": "1/d/{project}",
+          "window_start_time": "1793606400",
+          "consumer": "projects/456415814052",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com",
+          "quota_location": "global",
+          "quota_limit_value": "200"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:48.098Z]   ⚠️  [429] https://randzmedical.com/produit/INST-B7644008 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_location": "global",
+          "quota_limit_value": "200",
+          "quota_unit": "1/d/{project}",
+          "consumer": "projects/456415814052",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com",
+          "window_start_time": "1793606400",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:57.372Z] 📋 Total URLs : 1745
+[2026-11-03T07:11:57.384Z] ✅ Déjà soumises : 815
+[2026-11-03T07:11:57.386Z] ⏳ Restantes à soumettre : 930
+[2026-11-03T07:11:57.388Z] 
+🚀 Soumission du lot de 200 URLs (limite API : 200/jour)...
+[2026-11-03T07:11:57.390Z] 🔑 Obtention du token OAuth2...
+[2026-11-03T07:11:57.642Z] ✅ Token obtenu !
+[2026-11-03T07:11:57.871Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-B7644D06 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "service": "indexing.googleapis.com",
+          "quota_location": "global",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "consumer": "projects/456415814052",
+          "quota_limit_value": "200"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:58.460Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-1577CFA9 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:59.036Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-152889BC → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "window_start_time": "1793606400",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:11:59.609Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-152889C3 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "consumer": "projects/456415814052",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:12:00.218Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-7017C641 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_unit": "1/d/{project}",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "consumer": "projects/456415814052",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit_value": "200",
+          "quota_location": "global",
+          "service": "indexing.googleapis.com"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:12:00.795Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-985A3A58 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "service": "indexing.googleapis.com",
+          "quota_location": "global",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "consumer": "projects/456415814052",
+          "quota_limit_value": "200"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:12:01.358Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-ED3DAC36 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:12:01.930Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-88C63872 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052",
+          "quota_location": "global",
+          "window_start_time": "1793606400",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "service": "indexing.googleapis.com",
+          "quota_unit": "1/d/{project}"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:12:02.494Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-625923A7 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "consumer": "projects/456415814052",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "service": "indexing.googleapis.com",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:12:03.056Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-15EEB335 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_unit": "1/d/{project}",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "window_start_time": "1793606400",
+          "consumer": "projects/456415814052",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "quota_limit_value": "200",
+          "quota_location": "global",
+          "service": "indexing.googleapis.com"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:12:03.635Z]   ⚠️  [429] https://randzmedical.com/produit/CIMF-B7644D04 → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "window_start_time": "1793606400",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "service": "indexing.googleapis.com",
+          "quota_location": "global",
+          "quota_unit": "1/d/{project}",
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "consumer": "projects/456415814052",
+          "quota_limit_value": "200"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-03T07:12:04.215Z]   ⚠️  [429] https://randzmedical.com/produit/ANES-1522BDEB → {
+  "error": {
+    "code": 429,
+    "message": "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per day' of service 'indexing.googleapis.com' for consumer 'project_number:456415814052'.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "quota_metric": "indexing.googleapis.com/v3_publish_requests",
+          "service": "indexing.googleapis.com",
+          "window_start_time": "1793606400",
+          "quota_unit": "1/d/{project}",
+          "quota_limit_value": "200",
+          "consumer": "projects/456415814052",
+          "quota_limit": "DefaultPublishRequestsPerDayPerProject",
+          "quota_location": "global"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Request a higher quota limit.",
+            "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+[2026-11-12T20:22:25.269Z] 📋 Total URLs : 1745
+[2026-11-12T20:22:25.319Z] ✅ Déjà soumises : 815
+[2026-11-12T20:22:25.320Z] ⏳ Restantes à soumettre : 930
+[2026-11-12T20:22:25.322Z] 
+🚀 Soumission du lot de 200 URLs (limite API : 200/jour)...
+[2026-11-12T20:22:25.324Z] 🔑 Obtention du token OAuth2...
+[2026-11-12T20:22:25.694Z] ✅ Token obtenu !
+[2026-11-12T20:22:33.366Z]   ✅ 10/200 soumises...
+[2026-11-12T20:22:40.835Z]   ✅ 20/200 soumises...
+[2026-11-12T20:22:48.113Z]   ✅ 30/200 soumises...
+[2026-11-12T20:22:55.222Z]   ✅ 40/200 soumises...
+[2026-11-12T20:23:02.396Z]   ✅ 50/200 soumises...
+[2026-11-12T20:23:09.615Z]   ✅ 60/200 soumises...
+[2026-11-12T20:23:16.855Z]   ✅ 70/200 soumises...
+[2026-11-12T20:23:24.027Z]   ✅ 80/200 soumises...
+[2026-11-12T20:23:31.269Z]   ✅ 90/200 soumises...
+[2026-11-12T20:23:38.450Z]   ✅ 100/200 soumises...
+[2026-11-12T20:23:45.772Z]   ✅ 110/200 soumises...
+[2026-11-12T20:23:52.983Z]   ✅ 120/200 soumises...
+[2026-11-12T20:24:00.151Z]   ✅ 130/200 soumises...
+[2026-11-12T20:24:07.341Z]   ✅ 140/200 soumises...
+[2026-11-12T20:24:14.535Z]   ✅ 150/200 soumises...
+[2026-11-12T20:24:21.705Z]   ✅ 160/200 soumises...
+[2026-11-12T20:24:28.835Z]   ✅ 170/200 soumises...
+[2026-11-12T20:24:36.057Z]   ✅ 180/200 soumises...
+[2026-11-12T20:24:43.251Z]   ✅ 190/200 soumises...
+[2026-11-12T20:24:50.364Z]   ✅ 200/200 soumises...
+[2026-11-12T20:24:50.869Z] 
+════════════════════════════════════════
+[2026-11-12T20:24:50.874Z] ✅ Soumises avec succès : 200
+[2026-11-12T20:24:50.876Z] ❌ Erreurs : 0
+[2026-11-12T20:24:50.878Z] 📦 Restantes pour demain : 730
+[2026-11-12T20:24:50.883Z] ════════════════════════════════════════
+[2026-11-12T20:24:50.885Z] 
+⏰ Relancez le script demain pour soumettre les 730 URLs restantes.
+[2026-11-12T20:24:50.888Z]    Le script reprend automatiquement là où il s'est arrêté.
+[2026-11-19T15:43:09.063Z] 📋 Total URLs : 1745
+[2026-11-19T15:43:09.087Z] ✅ Déjà soumises : 1015
+[2026-11-19T15:43:09.087Z] ⏳ Restantes à soumettre : 730
+[2026-11-19T15:43:09.088Z] 
+🚀 Soumission du lot de 200 URLs (limite API : 200/jour)...
+[2026-11-19T15:43:09.088Z] 🔑 Obtention du token OAuth2...
+[2026-11-19T15:43:23.092Z] ✅ Token obtenu !
+[2026-11-19T15:43:32.269Z]   ✅ 10/200 soumises...
+[2026-11-19T15:43:40.857Z]   ✅ 20/200 soumises...
+[2026-11-19T15:43:50.689Z]   ✅ 30/200 soumises...
+[2026-11-19T15:43:59.402Z]   ✅ 40/200 soumises...
+[2026-11-19T15:44:09.165Z]   ✅ 50/200 soumises...
+[2026-11-19T15:44:20.035Z]   ✅ 60/200 soumises...
+[2026-11-19T15:44:28.724Z]   ✅ 70/200 soumises...
+[2026-11-19T15:44:40.178Z]   ✅ 80/200 soumises...
+[2026-11-19T15:44:55.980Z]   ✅ 90/200 soumises...
+[2026-11-19T15:45:03.932Z]   ✅ 100/200 soumises...
+[2026-11-19T15:45:14.986Z]   ✅ 110/200 soumises...
+[2026-11-19T15:45:23.977Z]   ✅ 120/200 soumises...
+[2026-11-19T15:45:33.776Z]   ✅ 130/200 soumises...
+[2026-11-19T15:45:41.856Z]   ✅ 140/200 soumises...
+[2026-11-19T15:45:51.905Z]   ✅ 150/200 soumises...
+[2026-11-19T15:46:00.916Z]   ✅ 160/200 soumises...
+[2026-11-19T15:46:10.847Z]   ✅ 170/200 soumises...
+[2026-11-19T15:46:18.414Z]   ✅ 180/200 soumises...
+[2026-11-19T15:46:28.383Z]   ✅ 190/200 soumises...
+[2026-11-19T15:46:37.995Z]   ✅ 200/200 soumises...
+[2026-11-19T15:46:38.506Z] 
+════════════════════════════════════════
+[2026-11-19T15:46:38.507Z] ✅ Soumises avec succès : 200
+[2026-11-19T15:46:38.513Z] ❌ Erreurs : 0
+[2026-11-19T15:46:38.514Z] 📦 Restantes pour demain : 530
+[2026-11-19T15:46:38.515Z] ════════════════════════════════════════
+[2026-11-19T15:46:38.515Z] 
+⏰ Relancez le script demain pour soumettre les 530 URLs restantes.
+[2026-11-19T15:46:38.516Z]    Le script reprend automatiquement là où il s'est arrêté.
+[2026-11-22T17:04:30.017Z] 📋 Total URLs : 1745
+[2026-11-22T17:04:30.070Z] ✅ Déjà soumises : 1215
+[2026-11-22T17:04:30.072Z] ⏳ Restantes à soumettre : 530
+[2026-11-22T17:04:30.121Z] 
+🚀 Soumission du lot de 200 URLs (limite API : 200/jour)...
+[2026-11-22T17:04:30.122Z] 🔑 Obtention du token OAuth2...
+[2026-11-22T17:04:30.459Z] ✅ Token obtenu !
+[2026-11-22T17:04:38.619Z]   ✅ 10/200 soumises...
+[2026-11-22T17:04:46.463Z]   ✅ 20/200 soumises...
+[2026-11-22T17:04:54.235Z]   ✅ 30/200 soumises...
+[2026-11-22T17:05:01.883Z]   ✅ 40/200 soumises...
+[2026-11-22T17:05:09.516Z]   ✅ 50/200 soumises...
+[2026-11-22T17:05:17.203Z]   ✅ 60/200 soumises...
+[2026-11-22T17:05:24.907Z]   ✅ 70/200 soumises...
+[2026-11-22T17:05:32.694Z]   ✅ 80/200 soumises...
+[2026-11-22T17:05:40.408Z]   ✅ 90/200 soumises...
+[2026-11-22T17:05:48.161Z]   ✅ 100/200 soumises...
+[2026-11-22T17:05:55.799Z]   ✅ 110/200 soumises...
+[2026-11-22T17:06:03.864Z]   ✅ 120/200 soumises...
+[2026-11-22T17:06:12.803Z]   ✅ 130/200 soumises...
+[2026-11-22T17:06:20.536Z]   ✅ 140/200 soumises...
+[2026-11-22T17:06:28.173Z]   ✅ 150/200 soumises...
+[2026-11-22T17:06:35.878Z]   ✅ 160/200 soumises...
+[2026-11-22T17:06:43.506Z]   ✅ 170/200 soumises...
+[2026-11-22T17:06:51.496Z]   ✅ 180/200 soumises...
+[2026-11-22T17:06:59.132Z]   ✅ 190/200 soumises...
+[2026-11-22T17:07:06.766Z]   ✅ 200/200 soumises...
+[2026-11-22T17:07:07.267Z] 
+════════════════════════════════════════
+[2026-11-22T17:07:07.268Z] ✅ Soumises avec succès : 200
+[2026-11-22T17:07:07.270Z] ❌ Erreurs : 0
+[2026-11-22T17:07:07.272Z] 📦 Restantes pour demain : 330
+[2026-11-22T17:07:07.273Z] ════════════════════════════════════════
+[2026-11-22T17:07:07.278Z] 
+⏰ Relancez le script demain pour soumettre les 330 URLs restantes.
+[2026-11-22T17:07:07.278Z]    Le script reprend automatiquement là où il s'est arrêté.

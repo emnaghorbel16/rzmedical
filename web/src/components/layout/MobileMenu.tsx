@@ -11,6 +11,7 @@ import { useCategory } from "@/providers/CategoryProvider";
 import { useCompany } from "@/providers/CompanyProvider";
 import { Logo } from "@/components/ui/Logo";
 import { imageUrl } from "@/lib/api";
+import { groupSubcategories } from "@/lib/slug";
 import type { CategorieListItem, MarqueListItem } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import {
@@ -74,7 +75,10 @@ export function MobileMenu({
   const activeCat = selectedCategory
     ? categories.find((c) => c.id === selectedCategory.id) ?? selectedCategory
     : null;
-  const activeSubs = activeCat?.sousCategories ?? [];
+  const activeSubs = useMemo(
+    () => groupSubcategories(activeCat?.sousCategories ?? []),
+    [activeCat],
+  );
 
   return (
     <div
@@ -256,14 +260,18 @@ export function MobileMenu({
                     </p>
                   ) : (
                     <ul className="flex flex-col">
-                      {activeSubs.map((sub) => (
-                        <li key={sub.id}>
+                      {activeSubs.map((group) => (
+                        <li key={group.key}>
                           <Link
-                            href={`/catalogue?sousCategorieId=${sub.id}`}
+                            href={
+                              group.ids.length > 1
+                                ? `/catalogue?sousCategorieIds=${group.idsParam}`
+                                : `/catalogue?sousCategorieId=${group.primary.id}`
+                            }
                             onClick={closeMobileMenu}
                             className="block py-2 text-[14px] text-slate-600 hover:text-navy-900 transition-colors"
                           >
-                            {sub.nom}
+                            {group.primary.nom}
                           </Link>
                         </li>
                       ))}

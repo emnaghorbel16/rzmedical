@@ -274,3 +274,13 @@ export type LigneInventaire = Prisma.LigneInventaireModel
  * 
  */
 export type GroqUsage = Prisma.GroqUsageModel
+/**
+ * Model ChatConversation
+ * 
+ */
+export type ChatConversation = Prisma.ChatConversationModel
+/**
+ * Model ChatMessage
+ * 
+ */
+export type ChatMessage = Prisma.ChatMessageModel

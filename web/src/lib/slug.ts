@@ -41,6 +41,61 @@ export function findSubcategoryBySlug<T extends { nom: string }>(
   return subcategories.find((s) => matchesSlug(s.nom, slug));
 }
 
+/** Retrouve toutes les sous-catégories correspondant à un même slug (ex: variantes accentuées). */
+export function findSubcategoriesBySlug<T extends { nom: string }>(
+  subcategories: T[],
+  slug: string,
+): T[] {
+  return subcategories.filter((s) => matchesSlug(s.nom, slug));
+}
+
+export interface GroupedSubcategory<T> {
+  key: string;
+  primary: T;
+  ids: number[];
+  idsParam: string;
+  totalCount: number;
+}
+
+/**
+ * Regroupe les sous-catégories qui partagent le même slug normalisé
+ * (ex: "PETITS EQUIPEMENTS" + "PETITS ÉQUIPEMENTS") afin de fusionner
+ * leurs produits et compteurs sur le site.
+ */
+export function groupSubcategories<
+  T extends { id: number; nom: string; image?: string | null; _count?: { produits: number } },
+>(subcategories: T[]): GroupedSubcategory<T>[] {
+  const groups = new Map<string, GroupedSubcategory<T>>();
+  for (const sub of subcategories) {
+    const key = toSlug(sub.nom);
+    const existing = groups.get(key);
+    const count = sub._count?.produits ?? 0;
+    if (!existing) {
+      groups.set(key, {
+        key,
+        primary: sub,
+        ids: [sub.id],
+        idsParam: String(sub.id),
+        totalCount: count,
+      });
+    } else {
+      existing.ids.push(sub.id);
+      existing.idsParam = existing.ids.join(",");
+      existing.totalCount += count;
+      // Préférer un libellé accentué/illustré comme représentant principal
+      const hasAccents = /[àâäéèêëîïôöùûüç]/i.test(sub.nom);
+      const primaryHasAccents = /[àâäéèêëîïôöùûüç]/i.test(existing.primary.nom);
+      if ((!existing.primary.image && sub.image) || (!primaryHasAccents && hasAccents)) {
+        existing.primary = {
+          ...sub,
+          image: sub.image ?? existing.primary.image,
+        };
+      }
+    }
+  }
+  return Array.from(groups.values());
+}
+
 /** Retrouve une marque depuis un slug. */
 export function findBrandBySlug<T extends { nom: string }>(
   brands: T[],

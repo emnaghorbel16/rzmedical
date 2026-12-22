@@ -369,6 +369,7 @@ export type UtilisateurWhereInput = {
   inventaires?: Prisma.InventaireCommercialListRelationFilter
   inventairesValides?: Prisma.InventaireCommercialListRelationFilter
   avisClients?: Prisma.AvisClientListRelationFilter
+  chatConversations?: Prisma.ChatConversationListRelationFilter
 }
 
 export type UtilisateurOrderByWithRelationInput = {
@@ -410,6 +411,7 @@ export type UtilisateurOrderByWithRelationInput = {
   inventaires?: Prisma.InventaireCommercialOrderByRelationAggregateInput
   inventairesValides?: Prisma.InventaireCommercialOrderByRelationAggregateInput
   avisClients?: Prisma.AvisClientOrderByRelationAggregateInput
+  chatConversations?: Prisma.ChatConversationOrderByRelationAggregateInput
 }
 
 export type UtilisateurWhereUniqueInput = Prisma.AtLeast<{
@@ -455,6 +457,7 @@ export type UtilisateurWhereUniqueInput = Prisma.AtLeast<{
   inventaires?: Prisma.InventaireCommercialListRelationFilter
   inventairesValides?: Prisma.InventaireCommercialListRelationFilter
   avisClients?: Prisma.AvisClientListRelationFilter
+  chatConversations?: Prisma.ChatConversationListRelationFilter
 }, "id" | "email_typeUtilisateur">
 
 export type UtilisateurOrderByWithAggregationInput = {
@@ -550,6 +553,7 @@ export type UtilisateurCreateInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateInput = {
@@ -590,6 +594,7 @@ export type UtilisateurUncheckedCreateInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUpdateInput = {
@@ -629,6 +634,7 @@ export type UtilisateurUpdateInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateInput = {
@@ -669,6 +675,7 @@ export type UtilisateurUncheckedUpdateInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurCreateManyInput = {
@@ -1182,6 +1189,22 @@ export type UtilisateurUpdateOneWithoutInventairesValidesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UtilisateurUpdateToOneWithWhereWithoutInventairesValidesInput, Prisma.UtilisateurUpdateWithoutInventairesValidesInput>, Prisma.UtilisateurUncheckedUpdateWithoutInventairesValidesInput>
 }
 
+export type UtilisateurCreateNestedOneWithoutChatConversationsInput = {
+  create?: Prisma.XOR<Prisma.UtilisateurCreateWithoutChatConversationsInput, Prisma.UtilisateurUncheckedCreateWithoutChatConversationsInput>
+  connectOrCreate?: Prisma.UtilisateurCreateOrConnectWithoutChatConversationsInput
+  connect?: Prisma.UtilisateurWhereUniqueInput
+}
+
+export type UtilisateurUpdateOneWithoutChatConversationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UtilisateurCreateWithoutChatConversationsInput, Prisma.UtilisateurUncheckedCreateWithoutChatConversationsInput>
+  connectOrCreate?: Prisma.UtilisateurCreateOrConnectWithoutChatConversationsInput
+  upsert?: Prisma.UtilisateurUpsertWithoutChatConversationsInput
+  disconnect?: Prisma.UtilisateurWhereInput | boolean
+  delete?: Prisma.UtilisateurWhereInput | boolean
+  connect?: Prisma.UtilisateurWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UtilisateurUpdateToOneWithWhereWithoutChatConversationsInput, Prisma.UtilisateurUpdateWithoutChatConversationsInput>, Prisma.UtilisateurUncheckedUpdateWithoutChatConversationsInput>
+}
+
 export type UtilisateurCreateWithoutTicketsSupportInput = {
   email: string
   motDePasseHash?: string | null
@@ -1218,6 +1241,7 @@ export type UtilisateurCreateWithoutTicketsSupportInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutTicketsSupportInput = {
@@ -1257,6 +1281,7 @@ export type UtilisateurUncheckedCreateWithoutTicketsSupportInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutTicketsSupportInput = {
@@ -1311,6 +1336,7 @@ export type UtilisateurUpdateWithoutTicketsSupportInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutTicketsSupportInput = {
@@ -1350,6 +1376,7 @@ export type UtilisateurUncheckedUpdateWithoutTicketsSupportInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurCreateWithoutActiviteCategorieInput = {
@@ -1388,6 +1415,7 @@ export type UtilisateurCreateWithoutActiviteCategorieInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutActiviteCategorieInput = {
@@ -1427,6 +1455,7 @@ export type UtilisateurUncheckedCreateWithoutActiviteCategorieInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutActiviteCategorieInput = {
@@ -1518,6 +1547,7 @@ export type UtilisateurCreateWithoutAvisClientsInput = {
   bonsLivraisonAsComm?: Prisma.BonLivraisonCreateNestedManyWithoutCommercialInput
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutAvisClientsInput = {
@@ -1557,6 +1587,7 @@ export type UtilisateurUncheckedCreateWithoutAvisClientsInput = {
   bonsLivraisonAsComm?: Prisma.BonLivraisonUncheckedCreateNestedManyWithoutCommercialInput
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutAvisClientsInput = {
@@ -1611,6 +1642,7 @@ export type UtilisateurUpdateWithoutAvisClientsInput = {
   bonsLivraisonAsComm?: Prisma.BonLivraisonUpdateManyWithoutCommercialNestedInput
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutAvisClientsInput = {
@@ -1650,6 +1682,7 @@ export type UtilisateurUncheckedUpdateWithoutAvisClientsInput = {
   bonsLivraisonAsComm?: Prisma.BonLivraisonUncheckedUpdateManyWithoutCommercialNestedInput
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurCreateWithoutMouvementsStockInput = {
@@ -1688,6 +1721,7 @@ export type UtilisateurCreateWithoutMouvementsStockInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutMouvementsStockInput = {
@@ -1727,6 +1761,7 @@ export type UtilisateurUncheckedCreateWithoutMouvementsStockInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutMouvementsStockInput = {
@@ -1781,6 +1816,7 @@ export type UtilisateurUpdateWithoutMouvementsStockInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutMouvementsStockInput = {
@@ -1820,6 +1856,7 @@ export type UtilisateurUncheckedUpdateWithoutMouvementsStockInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurCreateWithoutCommandesInput = {
@@ -1858,6 +1895,7 @@ export type UtilisateurCreateWithoutCommandesInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutCommandesInput = {
@@ -1897,6 +1935,7 @@ export type UtilisateurUncheckedCreateWithoutCommandesInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutCommandesInput = {
@@ -1951,6 +1990,7 @@ export type UtilisateurUpdateWithoutCommandesInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutCommandesInput = {
@@ -1990,6 +2030,7 @@ export type UtilisateurUncheckedUpdateWithoutCommandesInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurCreateWithoutBonsLivraisonInput = {
@@ -2028,6 +2069,7 @@ export type UtilisateurCreateWithoutBonsLivraisonInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutBonsLivraisonInput = {
@@ -2067,6 +2109,7 @@ export type UtilisateurUncheckedCreateWithoutBonsLivraisonInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutBonsLivraisonInput = {
@@ -2110,6 +2153,7 @@ export type UtilisateurCreateWithoutBonsLivraisonAsCommInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutBonsLivraisonAsCommInput = {
@@ -2149,6 +2193,7 @@ export type UtilisateurUncheckedCreateWithoutBonsLivraisonAsCommInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutBonsLivraisonAsCommInput = {
@@ -2203,6 +2248,7 @@ export type UtilisateurUpdateWithoutBonsLivraisonInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutBonsLivraisonInput = {
@@ -2242,6 +2288,7 @@ export type UtilisateurUncheckedUpdateWithoutBonsLivraisonInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUpsertWithoutBonsLivraisonAsCommInput = {
@@ -2291,6 +2338,7 @@ export type UtilisateurUpdateWithoutBonsLivraisonAsCommInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutBonsLivraisonAsCommInput = {
@@ -2330,6 +2378,7 @@ export type UtilisateurUncheckedUpdateWithoutBonsLivraisonAsCommInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurCreateWithoutFacturesInput = {
@@ -2368,6 +2417,7 @@ export type UtilisateurCreateWithoutFacturesInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutFacturesInput = {
@@ -2407,6 +2457,7 @@ export type UtilisateurUncheckedCreateWithoutFacturesInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutFacturesInput = {
@@ -2461,6 +2512,7 @@ export type UtilisateurUpdateWithoutFacturesInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutFacturesInput = {
@@ -2500,6 +2552,7 @@ export type UtilisateurUncheckedUpdateWithoutFacturesInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurCreateWithoutDevisInput = {
@@ -2538,6 +2591,7 @@ export type UtilisateurCreateWithoutDevisInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutDevisInput = {
@@ -2577,6 +2631,7 @@ export type UtilisateurUncheckedCreateWithoutDevisInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutDevisInput = {
@@ -2631,6 +2686,7 @@ export type UtilisateurUpdateWithoutDevisInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutDevisInput = {
@@ -2670,6 +2726,7 @@ export type UtilisateurUncheckedUpdateWithoutDevisInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurCreateWithoutTokenResetInput = {
@@ -2708,6 +2765,7 @@ export type UtilisateurCreateWithoutTokenResetInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutTokenResetInput = {
@@ -2747,6 +2805,7 @@ export type UtilisateurUncheckedCreateWithoutTokenResetInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutTokenResetInput = {
@@ -2801,6 +2860,7 @@ export type UtilisateurUpdateWithoutTokenResetInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutTokenResetInput = {
@@ -2840,6 +2900,7 @@ export type UtilisateurUncheckedUpdateWithoutTokenResetInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurCreateWithoutChargesGeneralesInput = {
@@ -2878,6 +2939,7 @@ export type UtilisateurCreateWithoutChargesGeneralesInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutChargesGeneralesInput = {
@@ -2917,6 +2979,7 @@ export type UtilisateurUncheckedCreateWithoutChargesGeneralesInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutChargesGeneralesInput = {
@@ -2971,6 +3034,7 @@ export type UtilisateurUpdateWithoutChargesGeneralesInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutChargesGeneralesInput = {
@@ -3010,6 +3074,7 @@ export type UtilisateurUncheckedUpdateWithoutChargesGeneralesInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurCreateWithoutChargesCnssInput = {
@@ -3048,6 +3113,7 @@ export type UtilisateurCreateWithoutChargesCnssInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutChargesCnssInput = {
@@ -3087,6 +3153,7 @@ export type UtilisateurUncheckedCreateWithoutChargesCnssInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutChargesCnssInput = {
@@ -3141,6 +3208,7 @@ export type UtilisateurUpdateWithoutChargesCnssInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutChargesCnssInput = {
@@ -3180,6 +3248,7 @@ export type UtilisateurUncheckedUpdateWithoutChargesCnssInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurCreateWithoutCharges9ba4aInput = {
@@ -3218,6 +3287,7 @@ export type UtilisateurCreateWithoutCharges9ba4aInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutCharges9ba4aInput = {
@@ -3257,6 +3327,7 @@ export type UtilisateurUncheckedCreateWithoutCharges9ba4aInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutCharges9ba4aInput = {
@@ -3311,6 +3382,7 @@ export type UtilisateurUpdateWithoutCharges9ba4aInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutCharges9ba4aInput = {
@@ -3350,6 +3422,7 @@ export type UtilisateurUncheckedUpdateWithoutCharges9ba4aInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurCreateWithoutStockCommercialInput = {
@@ -3388,6 +3461,7 @@ export type UtilisateurCreateWithoutStockCommercialInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutStockCommercialInput = {
@@ -3427,6 +3501,7 @@ export type UtilisateurUncheckedCreateWithoutStockCommercialInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutStockCommercialInput = {
@@ -3481,6 +3556,7 @@ export type UtilisateurUpdateWithoutStockCommercialInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutStockCommercialInput = {
@@ -3520,6 +3596,7 @@ export type UtilisateurUncheckedUpdateWithoutStockCommercialInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurCreateWithoutBonsEntreeInput = {
@@ -3558,6 +3635,7 @@ export type UtilisateurCreateWithoutBonsEntreeInput = {
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutBonsEntreeInput = {
@@ -3597,6 +3675,7 @@ export type UtilisateurUncheckedCreateWithoutBonsEntreeInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutBonsEntreeInput = {
@@ -3651,6 +3730,7 @@ export type UtilisateurUpdateWithoutBonsEntreeInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutBonsEntreeInput = {
@@ -3690,6 +3770,7 @@ export type UtilisateurUncheckedUpdateWithoutBonsEntreeInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurCreateWithoutInventairesInput = {
@@ -3728,6 +3809,7 @@ export type UtilisateurCreateWithoutInventairesInput = {
   bonsLivraisonAsComm?: Prisma.BonLivraisonCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutInventairesInput = {
@@ -3767,6 +3849,7 @@ export type UtilisateurUncheckedCreateWithoutInventairesInput = {
   bonsLivraisonAsComm?: Prisma.BonLivraisonUncheckedCreateNestedManyWithoutCommercialInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutInventairesInput = {
@@ -3810,6 +3893,7 @@ export type UtilisateurCreateWithoutInventairesValidesInput = {
   bonsLivraisonAsComm?: Prisma.BonLivraisonCreateNestedManyWithoutCommercialInput
   inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
   avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurUncheckedCreateWithoutInventairesValidesInput = {
@@ -3849,6 +3933,7 @@ export type UtilisateurUncheckedCreateWithoutInventairesValidesInput = {
   bonsLivraisonAsComm?: Prisma.BonLivraisonUncheckedCreateNestedManyWithoutCommercialInput
   inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
   avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+  chatConversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type UtilisateurCreateOrConnectWithoutInventairesValidesInput = {
@@ -3903,6 +3988,7 @@ export type UtilisateurUpdateWithoutInventairesInput = {
   bonsLivraisonAsComm?: Prisma.BonLivraisonUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutInventairesInput = {
@@ -3942,6 +4028,7 @@ export type UtilisateurUncheckedUpdateWithoutInventairesInput = {
   bonsLivraisonAsComm?: Prisma.BonLivraisonUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUpsertWithoutInventairesValidesInput = {
@@ -3991,6 +4078,7 @@ export type UtilisateurUpdateWithoutInventairesValidesInput = {
   bonsLivraisonAsComm?: Prisma.BonLivraisonUpdateManyWithoutCommercialNestedInput
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutInventairesValidesInput = {
@@ -4029,6 +4117,181 @@ export type UtilisateurUncheckedUpdateWithoutInventairesValidesInput = {
   bonsEntree?: Prisma.BonSortieUncheckedUpdateManyWithoutCommercialNestedInput
   bonsLivraisonAsComm?: Prisma.BonLivraisonUncheckedUpdateManyWithoutCommercialNestedInput
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
+  avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type UtilisateurCreateWithoutChatConversationsInput = {
+  email: string
+  motDePasseHash?: string | null
+  prenom?: string | null
+  nom?: string | null
+  telephone?: string | null
+  cin?: string | null
+  photo?: string | null
+  adresse?: string | null
+  dateNaissance?: Date | string | null
+  typeUtilisateur?: $Enums.TypeUtilisateur
+  remise?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  matriculeFiscale?: string | null
+  matriculeVoiture?: string | null
+  activite?: string | null
+  otpCode?: string | null
+  otpExpire?: Date | string | null
+  dernierLogin?: Date | string | null
+  creeLe?: Date | string
+  misAJourLe?: Date | string
+  activiteCategorie?: Prisma.CategorieCreateNestedOneWithoutUtilisateursInput
+  commandes?: Prisma.CommandeCreateNestedManyWithoutUtilisateurInput
+  mouvementsStock?: Prisma.StockMovementCreateNestedManyWithoutUserInput
+  bonsLivraison?: Prisma.BonLivraisonCreateNestedManyWithoutUtilisateurInput
+  factures?: Prisma.FactureCreateNestedManyWithoutUtilisateurInput
+  devis?: Prisma.DevisCreateNestedManyWithoutUtilisateurInput
+  ticketsSupport?: Prisma.TicketSupportCreateNestedManyWithoutUtilisateurInput
+  tokenReset?: Prisma.TokenResetCreateNestedOneWithoutUtilisateurInput
+  chargesGenerales?: Prisma.ChargeGeneraleCreateNestedManyWithoutCommercialInput
+  chargesCnss?: Prisma.ChargeCnssCreateNestedManyWithoutCommercialInput
+  charges9ba4a?: Prisma.Charge9ba4aCreateNestedManyWithoutCommercialInput
+  stockCommercial?: Prisma.StockCommercialCreateNestedManyWithoutCommercialInput
+  bonsEntree?: Prisma.BonSortieCreateNestedManyWithoutCommercialInput
+  bonsLivraisonAsComm?: Prisma.BonLivraisonCreateNestedManyWithoutCommercialInput
+  inventaires?: Prisma.InventaireCommercialCreateNestedManyWithoutCommercialInput
+  inventairesValides?: Prisma.InventaireCommercialCreateNestedManyWithoutValideParInput
+  avisClients?: Prisma.AvisClientCreateNestedManyWithoutUtilisateurInput
+}
+
+export type UtilisateurUncheckedCreateWithoutChatConversationsInput = {
+  id?: number
+  email: string
+  motDePasseHash?: string | null
+  prenom?: string | null
+  nom?: string | null
+  telephone?: string | null
+  cin?: string | null
+  photo?: string | null
+  adresse?: string | null
+  dateNaissance?: Date | string | null
+  typeUtilisateur?: $Enums.TypeUtilisateur
+  remise?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  matriculeFiscale?: string | null
+  matriculeVoiture?: string | null
+  activite?: string | null
+  activiteCategoryId?: number | null
+  otpCode?: string | null
+  otpExpire?: Date | string | null
+  dernierLogin?: Date | string | null
+  creeLe?: Date | string
+  misAJourLe?: Date | string
+  commandes?: Prisma.CommandeUncheckedCreateNestedManyWithoutUtilisateurInput
+  mouvementsStock?: Prisma.StockMovementUncheckedCreateNestedManyWithoutUserInput
+  bonsLivraison?: Prisma.BonLivraisonUncheckedCreateNestedManyWithoutUtilisateurInput
+  factures?: Prisma.FactureUncheckedCreateNestedManyWithoutUtilisateurInput
+  devis?: Prisma.DevisUncheckedCreateNestedManyWithoutUtilisateurInput
+  ticketsSupport?: Prisma.TicketSupportUncheckedCreateNestedManyWithoutUtilisateurInput
+  tokenReset?: Prisma.TokenResetUncheckedCreateNestedOneWithoutUtilisateurInput
+  chargesGenerales?: Prisma.ChargeGeneraleUncheckedCreateNestedManyWithoutCommercialInput
+  chargesCnss?: Prisma.ChargeCnssUncheckedCreateNestedManyWithoutCommercialInput
+  charges9ba4a?: Prisma.Charge9ba4aUncheckedCreateNestedManyWithoutCommercialInput
+  stockCommercial?: Prisma.StockCommercialUncheckedCreateNestedManyWithoutCommercialInput
+  bonsEntree?: Prisma.BonSortieUncheckedCreateNestedManyWithoutCommercialInput
+  bonsLivraisonAsComm?: Prisma.BonLivraisonUncheckedCreateNestedManyWithoutCommercialInput
+  inventaires?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutCommercialInput
+  inventairesValides?: Prisma.InventaireCommercialUncheckedCreateNestedManyWithoutValideParInput
+  avisClients?: Prisma.AvisClientUncheckedCreateNestedManyWithoutUtilisateurInput
+}
+
+export type UtilisateurCreateOrConnectWithoutChatConversationsInput = {
+  where: Prisma.UtilisateurWhereUniqueInput
+  create: Prisma.XOR<Prisma.UtilisateurCreateWithoutChatConversationsInput, Prisma.UtilisateurUncheckedCreateWithoutChatConversationsInput>
+}
+
+export type UtilisateurUpsertWithoutChatConversationsInput = {
+  update: Prisma.XOR<Prisma.UtilisateurUpdateWithoutChatConversationsInput, Prisma.UtilisateurUncheckedUpdateWithoutChatConversationsInput>
+  create: Prisma.XOR<Prisma.UtilisateurCreateWithoutChatConversationsInput, Prisma.UtilisateurUncheckedCreateWithoutChatConversationsInput>
+  where?: Prisma.UtilisateurWhereInput
+}
+
+export type UtilisateurUpdateToOneWithWhereWithoutChatConversationsInput = {
+  where?: Prisma.UtilisateurWhereInput
+  data: Prisma.XOR<Prisma.UtilisateurUpdateWithoutChatConversationsInput, Prisma.UtilisateurUncheckedUpdateWithoutChatConversationsInput>
+}
+
+export type UtilisateurUpdateWithoutChatConversationsInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  motDePasseHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateNaissance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  typeUtilisateur?: Prisma.EnumTypeUtilisateurFieldUpdateOperationsInput | $Enums.TypeUtilisateur
+  remise?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  matriculeFiscale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matriculeVoiture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpire?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dernierLogin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creeLe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  misAJourLe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activiteCategorie?: Prisma.CategorieUpdateOneWithoutUtilisateursNestedInput
+  commandes?: Prisma.CommandeUpdateManyWithoutUtilisateurNestedInput
+  mouvementsStock?: Prisma.StockMovementUpdateManyWithoutUserNestedInput
+  bonsLivraison?: Prisma.BonLivraisonUpdateManyWithoutUtilisateurNestedInput
+  factures?: Prisma.FactureUpdateManyWithoutUtilisateurNestedInput
+  devis?: Prisma.DevisUpdateManyWithoutUtilisateurNestedInput
+  ticketsSupport?: Prisma.TicketSupportUpdateManyWithoutUtilisateurNestedInput
+  tokenReset?: Prisma.TokenResetUpdateOneWithoutUtilisateurNestedInput
+  chargesGenerales?: Prisma.ChargeGeneraleUpdateManyWithoutCommercialNestedInput
+  chargesCnss?: Prisma.ChargeCnssUpdateManyWithoutCommercialNestedInput
+  charges9ba4a?: Prisma.Charge9ba4aUpdateManyWithoutCommercialNestedInput
+  stockCommercial?: Prisma.StockCommercialUpdateManyWithoutCommercialNestedInput
+  bonsEntree?: Prisma.BonSortieUpdateManyWithoutCommercialNestedInput
+  bonsLivraisonAsComm?: Prisma.BonLivraisonUpdateManyWithoutCommercialNestedInput
+  inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
+  inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
+  avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+}
+
+export type UtilisateurUncheckedUpdateWithoutChatConversationsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  motDePasseHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateNaissance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  typeUtilisateur?: Prisma.EnumTypeUtilisateurFieldUpdateOperationsInput | $Enums.TypeUtilisateur
+  remise?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  matriculeFiscale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matriculeVoiture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activiteCategoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  otpCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpire?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dernierLogin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creeLe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  misAJourLe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  commandes?: Prisma.CommandeUncheckedUpdateManyWithoutUtilisateurNestedInput
+  mouvementsStock?: Prisma.StockMovementUncheckedUpdateManyWithoutUserNestedInput
+  bonsLivraison?: Prisma.BonLivraisonUncheckedUpdateManyWithoutUtilisateurNestedInput
+  factures?: Prisma.FactureUncheckedUpdateManyWithoutUtilisateurNestedInput
+  devis?: Prisma.DevisUncheckedUpdateManyWithoutUtilisateurNestedInput
+  ticketsSupport?: Prisma.TicketSupportUncheckedUpdateManyWithoutUtilisateurNestedInput
+  tokenReset?: Prisma.TokenResetUncheckedUpdateOneWithoutUtilisateurNestedInput
+  chargesGenerales?: Prisma.ChargeGeneraleUncheckedUpdateManyWithoutCommercialNestedInput
+  chargesCnss?: Prisma.ChargeCnssUncheckedUpdateManyWithoutCommercialNestedInput
+  charges9ba4a?: Prisma.Charge9ba4aUncheckedUpdateManyWithoutCommercialNestedInput
+  stockCommercial?: Prisma.StockCommercialUncheckedUpdateManyWithoutCommercialNestedInput
+  bonsEntree?: Prisma.BonSortieUncheckedUpdateManyWithoutCommercialNestedInput
+  bonsLivraisonAsComm?: Prisma.BonLivraisonUncheckedUpdateManyWithoutCommercialNestedInput
+  inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
+  inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
 }
 
@@ -4091,6 +4354,7 @@ export type UtilisateurUpdateWithoutActiviteCategorieInput = {
   inventaires?: Prisma.InventaireCommercialUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateWithoutActiviteCategorieInput = {
@@ -4130,6 +4394,7 @@ export type UtilisateurUncheckedUpdateWithoutActiviteCategorieInput = {
   inventaires?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutCommercialNestedInput
   inventairesValides?: Prisma.InventaireCommercialUncheckedUpdateManyWithoutValideParNestedInput
   avisClients?: Prisma.AvisClientUncheckedUpdateManyWithoutUtilisateurNestedInput
+  chatConversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type UtilisateurUncheckedUpdateManyWithoutActiviteCategorieInput = {
@@ -4176,6 +4441,7 @@ export type UtilisateurCountOutputType = {
   inventaires: number
   inventairesValides: number
   avisClients: number
+  chatConversations: number
 }
 
 export type UtilisateurCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4194,6 +4460,7 @@ export type UtilisateurCountOutputTypeSelect<ExtArgs extends runtime.Types.Exten
   inventaires?: boolean | UtilisateurCountOutputTypeCountInventairesArgs
   inventairesValides?: boolean | UtilisateurCountOutputTypeCountInventairesValidesArgs
   avisClients?: boolean | UtilisateurCountOutputTypeCountAvisClientsArgs
+  chatConversations?: boolean | UtilisateurCountOutputTypeCountChatConversationsArgs
 }
 
 /**
@@ -4311,6 +4578,13 @@ export type UtilisateurCountOutputTypeCountAvisClientsArgs<ExtArgs extends runti
   where?: Prisma.AvisClientWhereInput
 }
 
+/**
+ * UtilisateurCountOutputType without action
+ */
+export type UtilisateurCountOutputTypeCountChatConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChatConversationWhereInput
+}
+
 
 export type UtilisateurSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -4351,6 +4625,7 @@ export type UtilisateurSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   inventaires?: boolean | Prisma.Utilisateur$inventairesArgs<ExtArgs>
   inventairesValides?: boolean | Prisma.Utilisateur$inventairesValidesArgs<ExtArgs>
   avisClients?: boolean | Prisma.Utilisateur$avisClientsArgs<ExtArgs>
+  chatConversations?: boolean | Prisma.Utilisateur$chatConversationsArgs<ExtArgs>
   _count?: boolean | Prisma.UtilisateurCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["utilisateur"]>
 
@@ -4447,6 +4722,7 @@ export type UtilisateurInclude<ExtArgs extends runtime.Types.Extensions.Internal
   inventaires?: boolean | Prisma.Utilisateur$inventairesArgs<ExtArgs>
   inventairesValides?: boolean | Prisma.Utilisateur$inventairesValidesArgs<ExtArgs>
   avisClients?: boolean | Prisma.Utilisateur$avisClientsArgs<ExtArgs>
+  chatConversations?: boolean | Prisma.Utilisateur$chatConversationsArgs<ExtArgs>
   _count?: boolean | Prisma.UtilisateurCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UtilisateurIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4476,6 +4752,7 @@ export type $UtilisateurPayload<ExtArgs extends runtime.Types.Extensions.Interna
     inventaires: Prisma.$InventaireCommercialPayload<ExtArgs>[]
     inventairesValides: Prisma.$InventaireCommercialPayload<ExtArgs>[]
     avisClients: Prisma.$AvisClientPayload<ExtArgs>[]
+    chatConversations: Prisma.$ChatConversationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -4910,6 +5187,7 @@ export interface Prisma__UtilisateurClient<T, Null = never, ExtArgs extends runt
   inventaires<T extends Prisma.Utilisateur$inventairesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Utilisateur$inventairesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventaireCommercialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventairesValides<T extends Prisma.Utilisateur$inventairesValidesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Utilisateur$inventairesValidesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventaireCommercialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   avisClients<T extends Prisma.Utilisateur$avisClientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Utilisateur$avisClientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AvisClientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  chatConversations<T extends Prisma.Utilisateur$chatConversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Utilisateur$chatConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5756,6 +6034,30 @@ export type Utilisateur$avisClientsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.AvisClientScalarFieldEnum | Prisma.AvisClientScalarFieldEnum[]
+}
+
+/**
+ * Utilisateur.chatConversations
+ */
+export type Utilisateur$chatConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChatConversation
+   */
+  select?: Prisma.ChatConversationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChatConversation
+   */
+  omit?: Prisma.ChatConversationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChatConversationInclude<ExtArgs> | null
+  where?: Prisma.ChatConversationWhereInput
+  orderBy?: Prisma.ChatConversationOrderByWithRelationInput | Prisma.ChatConversationOrderByWithRelationInput[]
+  cursor?: Prisma.ChatConversationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChatConversationScalarFieldEnum | Prisma.ChatConversationScalarFieldEnum[]
 }
 
 /**

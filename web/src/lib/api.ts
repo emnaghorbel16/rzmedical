@@ -124,6 +124,7 @@ async function apiFetch<T>(path: string, options: FetchOptions = {}): Promise<T>
 export interface ProductFilters {
   categorieId?: number;
   sousCategorieId?: number;
+  sousCategorieIds?: number[];
   marqueId?: number;
   // Category/subcategory/brand by name (slug-resolved)
   category?: string;
@@ -183,6 +184,10 @@ export function getProducts(filters: ProductFilters & { page?: number; limit?: n
     filter: filters.filter,
     categorieId: filters.categorieId,
     sousCategorieId: filters.sousCategorieId,
+    sousCategorieIds:
+      filters.sousCategorieIds && filters.sousCategorieIds.length > 0
+        ? filters.sousCategorieIds.join(",")
+        : undefined,
     marqueId: filters.marqueId,
     category: filters.category,
     subcategory: filters.subcategory,

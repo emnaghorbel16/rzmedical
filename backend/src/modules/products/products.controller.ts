@@ -26,16 +26,32 @@ const toNum = (v: unknown): number | undefined => {
   const n = Number(v);
   return Number.isNaN(n) ? undefined : n;
 };
+const toNumArray = (v: unknown): number[] | undefined => {
+  if (v === undefined || v === '') return undefined;
+  const raw = Array.isArray(v) ? v.join(',') : String(v);
+  const nums = raw
+    .split(',')
+    .map((s) => Number(s.trim()))
+    .filter((n) => Number.isFinite(n) && n > 0);
+  return nums.length > 0 ? nums : undefined;
+};
 const toBool = (v: unknown): boolean | undefined =>
   v === undefined ? undefined : v === 'true' || v === '1';
 
 export const getAll = async (req: Request, res: Response) => {
   try {
     const q = req.query;
+    const multiSubIds = toNumArray(
+      q.sousCategorieIds ??
+        (typeof q.sousCategorieId === 'string' && q.sousCategorieId.includes(',')
+          ? q.sousCategorieId
+          : undefined),
+    );
     const data = await service.getAll({
       filter: q.filter as string | undefined,
       categorieId: toNum(q.categorieId),
-      sousCategorieId: toNum(q.sousCategorieId),
+      sousCategorieId: multiSubIds ? undefined : toNum(q.sousCategorieId),
+      sousCategorieIds: multiSubIds,
       marqueId: toNum(q.marqueId),
       category: q.category as string | undefined,
       subcategory: q.subcategory as string | undefined,

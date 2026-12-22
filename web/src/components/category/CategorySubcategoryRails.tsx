@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getPagedProducts } from "@/lib/api";
 import type { CategorieListItem, Produit } from "@/lib/types";
-import { toSlug } from "@/lib/slug";
+import { toSlug, groupSubcategories, type GroupedSubcategory } from "@/lib/slug";
 import { Container } from "@/components/ui/Container";
 import { ProductRail } from "@/components/catalogue/ProductRail";
 import { MobileProductCarousel } from "@/components/catalogue/MobileProductCarousel";
@@ -13,16 +13,19 @@ const BTN =
   "inline-flex h-10 flex-shrink-0 items-center justify-center gap-2 rounded-lg border border-azure-200 bg-white px-5 text-sm font-medium text-azure-700 shadow-sm hover:bg-azure-50 hover:border-azure-400 transition-all duration-200";
 
 async function SubcategoryRail({
-  subcategory,
+  group,
   categorySlug,
 }: {
-  subcategory: { id: number; nom: string };
+  group: GroupedSubcategory<{ id: number; nom: string }>;
   categorySlug: string;
 }) {
+  const subcategory = group.primary;
   let products: Produit[] = [];
   try {
     const result = await getPagedProducts({
-      sousCategorieId: subcategory.id,
+      ...(group.ids.length > 1
+        ? { sousCategorieIds: group.ids }
+        : { sousCategorieId: subcategory.id }),
       misEnAvantSousCat: true,
       page: 1,
       limit: 10,
@@ -45,7 +48,7 @@ async function SubcategoryRail({
           extraAction={
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href={`/${categorySlug}/sous-categories/${toSlug(subcategory.nom)}`}
+                href={`/${categorySlug}/sous-categories/${group.key}`}
                 className={BTN}
               >
                 Voir la sous-catégorie
@@ -90,14 +93,15 @@ export async function CategorySubcategoryRails({
   
   if (subs.length === 0) return null;
 
+  const grouped = groupSubcategories(subs);
   const slug = toSlug(category.nom);
 
   return (
     <div className="flex flex-col my-4">
-      {subs.map((sub) => (
+      {grouped.map((group) => (
         <SubcategoryRail
-          key={sub.id}
-          subcategory={sub}
+          key={group.key}
+          group={group}
           categorySlug={slug}
         />
       ))}

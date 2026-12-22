@@ -3,14 +3,14 @@ import Image from "next/image";
 import type { CategorieListItem, SousCategorieListItem } from "@/lib/types";
 import { getSubcategoriesByCategory } from "@/lib/api";
 import { imageUrl } from "@/lib/api";
-import { toSlug } from "@/lib/slug";
+import { toSlug, groupSubcategories } from "@/lib/slug";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/home/SectionHeading";
 import { cn } from "@/lib/cn";
 import { ArrowRightIcon, PackageIcon } from "@/components/ui/icons";
 
 /**
- * Grille de sous-catégories visuelles pour la homepage catégorie.
+ * Grille de sous-catégories visuelles pour la page des rayons catégorie.
  */
 export async function CategorySubcategoriesBoard({
   category,
@@ -26,6 +26,7 @@ export async function CategorySubcategoriesBoard({
 
   if (subcategories.length === 0) return null;
 
+  const grouped = groupSubcategories(subcategories);
   const catSlug = toSlug(category.nom);
 
   return (
@@ -40,13 +41,14 @@ export async function CategorySubcategoriesBoard({
         />
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-          {subcategories.slice(0, 10).map((sub) => {
-            const subSlug = toSlug(sub.nom);
-            const count = sub._count?.produits ?? 0;
+          {grouped.map((group) => {
+            const sub = group.primary;
+            const subSlug = group.key;
+            const count = group.totalCount;
 
             return (
               <Link
-                key={sub.id}
+                key={subSlug}
                 href={`/${catSlug}/sous-categories/${subSlug}`}
                 className={cn(
                   "group relative flex flex-col items-center gap-3 rounded-xl border-2 border-slate-200 bg-white p-5 text-center",

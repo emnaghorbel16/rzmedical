@@ -97,7 +97,9 @@ export const ModelName = {
   LigneBonSortie: 'LigneBonSortie',
   InventaireCommercial: 'InventaireCommercial',
   LigneInventaire: 'LigneInventaire',
-  GroqUsage: 'GroqUsage'
+  GroqUsage: 'GroqUsage',
+  ChatConversation: 'ChatConversation',
+  ChatMessage: 'ChatMessage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -950,6 +952,31 @@ export const GroqUsageScalarFieldEnum = {
 } as const
 
 export type GroqUsageScalarFieldEnum = (typeof GroqUsageScalarFieldEnum)[keyof typeof GroqUsageScalarFieldEnum]
+
+
+export const ChatConversationScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  clientId: 'clientId',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  nbMessages: 'nbMessages',
+  creeLe: 'creeLe',
+  misAJourLe: 'misAJourLe'
+} as const
+
+export type ChatConversationScalarFieldEnum = (typeof ChatConversationScalarFieldEnum)[keyof typeof ChatConversationScalarFieldEnum]
+
+
+export const ChatMessageScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  role: 'role',
+  content: 'content',
+  creeLe: 'creeLe'
+} as const
+
+export type ChatMessageScalarFieldEnum = (typeof ChatMessageScalarFieldEnum)[keyof typeof ChatMessageScalarFieldEnum]
 
 
 export const SortOrder = {

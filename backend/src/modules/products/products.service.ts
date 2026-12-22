@@ -44,6 +44,7 @@ export interface ProductQuery {
   filter?: string;          // héritage : 'new' | 'promo'
   categorieId?: number;
   sousCategorieId?: number;
+  sousCategorieIds?: number[];
   marqueId?: number;
   category?: string;        // nom ou slug de catégorie
   subcategory?: string;     // nom ou slug de sous-catégorie
@@ -88,7 +89,9 @@ export const getAll = async (query: ProductQuery = {}) => {
     };
   }
 
-  if (query.sousCategorieId) {
+  if (query.sousCategorieIds && query.sousCategorieIds.length > 0) {
+    where.sousCategorieId = { in: query.sousCategorieIds };
+  } else if (query.sousCategorieId) {
     where.sousCategorieId = query.sousCategorieId;
   } else if (query.subcategory) {
     where.sousCategorie = {
